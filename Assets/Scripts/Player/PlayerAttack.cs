@@ -1,4 +1,3 @@
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class PlayerAttack : MonoBehaviour
@@ -6,11 +5,15 @@ public class PlayerAttack : MonoBehaviour
     [Header("References")]
     [SerializeField] private PlayerMovement movement;
     [SerializeField] private PlayerStats playerStats;
+    [SerializeField] private BasicAttackModifiers basicAttackModifiers;
 
     [Header("Projectile")]
     [SerializeField] private PlayerProjectile projectilePrefab;
     [SerializeField] private Transform projectileSpawnPoint;
     [SerializeField] private PlayerAnimator playerAnimator;
+
+    [Header("Targeting")]
+    [SerializeField] private LayerMask enemyLayer;
 
     private EnemyManager currentEnemy;
 
@@ -24,28 +27,36 @@ public class PlayerAttack : MonoBehaviour
 
     public void SetAttackTarget(EnemyManager enemy)
     {
-        if (enemy == null)
-        {
-            Debug.Log("Invalid enemy target.");
+        if (enemy == null || !enemy.IsAlive)
             return;
-        }
 
-        currentEnemy = enemy;
-        isAttacking = false;
+        if (currentEnemy != enemy)
+        {
+            CancelAttackWindup();
+            currentEnemy = enemy;
+        }
 
         TryAttackingEnemy();
     }
 
     private void HandleCurrentEnemy()
     {
-        if (currentEnemy == null) return;
+        if (playerStats.IsDead() || currentEnemy == null || !currentEnemy.IsAlive)
+        {
+            CancelAttack();
+            return;
+        }
 
         TryAttackingEnemy();
     }
 
     private void TryAttackingEnemy()
     {
-        if (currentEnemy == null || movement.IsKnockedBack || movement.IsDashing) return;
+        if (currentEnemy == null || !currentEnemy.IsAlive || playerStats.IsDead())
+            return;
+
+        if (movement.IsKnockedBack || movement.IsDashing)
+            return;
 
         // Enemy is outside attack range.
         if (!IsTargetInRange())
@@ -58,14 +69,13 @@ public class PlayerAttack : MonoBehaviour
             return;
         }
 
-        // Enemy is in range, so stop moving.
         movement.StopMovement();
 
-        // Already preparing an attack.
-        if (isAttacking) return;
+        if (isAttacking)
+            return;
 
-        // Still on attack cooldown.
-        if (Time.time < nextAttackTime) return;
+        if (Time.time < nextAttackTime)
+            return;
 
         BeginAttack();
     }
@@ -73,42 +83,124 @@ public class PlayerAttack : MonoBehaviour
     private void BeginAttack()
     {
         isAttacking = true;
+
+        nextAttackTime = Time.time + GetAttackCooldown();
+
         transform.LookAt(currentEnemy.transform);
+
         playerAnimator.PlayShoot();
-        //FireProjectile();
     }
 
     public void FireProjectile()
     {
-        if (!isAttacking) return;
+        if (!isAttacking)
+            return;
 
-        if (currentEnemy == null)
+        if (currentEnemy == null || !currentEnemy.IsAlive || playerStats.IsDead())
         {
-            isAttacking = false;
+            FinishAttack();
             return;
         }
 
-        PlayerProjectile projectile = Instantiate(projectilePrefab, projectileSpawnPoint.position, projectileSpawnPoint.rotation);
+        if (movement.IsDashing || movement.IsKnockedBack)
+        {
+            FinishAttack();
+            return;
+        }
 
-        projectile.Initialize(currentEnemy, playerStats.AttackDamage);
+        BasicAttackModifier modifier = basicAttackModifiers.ConsumeNextAttack();
+
+        float baseDamage = playerStats.AttackDamage;
+
+        float primaryDamage = baseDamage * modifier.DamageMultiplier;
+
+        EnemyManager primaryTarget = currentEnemy;
+
+        SpawnProjectile(primaryTarget, primaryDamage);
+
+        if (modifier.HasSecondaryShot)
+        {
+            EnemyManager secondaryTarget = FindSecondaryTarget(primaryTarget, modifier.SecondaryTargetRadius);
+
+            if (secondaryTarget != null)
+            {
+                float secondaryDamage = baseDamage * modifier.SecondaryDamageMultiplier;
+
+                SpawnProjectile(secondaryTarget, secondaryDamage);
+            }
+        }
 
         FinishAttack();
+    }
+
+    private void SpawnProjectile(EnemyManager target, float damage)
+    {
+        Vector3 direction = target.AimPoint.position - projectileSpawnPoint.position;
+
+        Quaternion rotation = direction.sqrMagnitude > 0.001f ? Quaternion.LookRotation(direction) : projectileSpawnPoint.rotation;
+
+        PlayerProjectile projectile = Instantiate(projectilePrefab, projectileSpawnPoint.position, rotation);
+
+        projectile.Initialize(target, damage);
+    }
+
+    private EnemyManager FindSecondaryTarget(EnemyManager primaryTarget, float radius)
+    {
+        Vector3 searchPosition = primaryTarget.transform.position;
+
+        Collider[] hits = Physics.OverlapSphere(searchPosition, radius, enemyLayer, QueryTriggerInteraction.Collide);
+
+        EnemyManager closestEnemy = null;
+
+        float closestDistanceSqr = radius * radius;
+
+        foreach (Collider hit in hits)
+        {
+            EnemyManager candidate = hit.GetComponentInParent<EnemyManager>();
+
+            if (candidate == null || candidate == primaryTarget)
+                continue;
+
+            if (!candidate.IsAlive || candidate.IsInvulnerable)
+                continue;
+
+            float distanceSqr = (candidate.transform.position - searchPosition).sqrMagnitude;
+
+            if (distanceSqr <= closestDistanceSqr)
+            {
+                closestDistanceSqr = distanceSqr;
+                closestEnemy = candidate;
+            }
+        }
+
+        return closestEnemy;
     }
 
     private void FinishAttack()
     {
         isAttacking = false;
+    }
 
-        // AttackSpeed = attacks per second.
-        float attackCooldown = 1f / playerStats.AttackSpeed;
+    private float GetAttackCooldown()
+    {
+        return 1f / Mathf.Max(playerStats.AttackSpeed, 0.01f);
+    }
 
-        nextAttackTime = Time.time + attackCooldown;
+    public void CancelAttackWindup()
+    {
+        if (!isAttacking)
+            return;
+
+        isAttacking = false;
+
+        playerAnimator.CancelShoot();
     }
 
     public void CancelAttack()
     {
+        CancelAttackWindup();
+
         currentEnemy = null;
-        isAttacking = false;
     }
 
     public EnemyManager GetCurrentEnemy()

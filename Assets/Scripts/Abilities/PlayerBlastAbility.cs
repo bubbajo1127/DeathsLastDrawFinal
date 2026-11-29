@@ -49,14 +49,14 @@ public class PlayerBlastAbility : PlayerAbility
 
         EnemyManager target = inputManager.MouseHit.collider.GetComponentInParent<EnemyManager>();
 
-        if (target == null)
+        if (target == null || !target.IsAlive)
             return false;
 
         Vector3 direction = target.transform.position - transform.position;
         direction.y = 0f;
 
         if (!playerMovement.IsTargetInRange(target.transform, blastData.CastRange))
-            return false; 
+            return false;
 
         if (direction.sqrMagnitude <= 0.001f)
             return false;
@@ -69,7 +69,7 @@ public class PlayerBlastAbility : PlayerAbility
 
         playerAnimation.PlayBlast();
 
-        StartCooldown(blastData.Cooldown);
+        StartCooldown(blastData.GetCooldown(Level));
 
         return true;
     }
@@ -96,13 +96,16 @@ public class PlayerBlastAbility : PlayerAbility
     {
         Vector3 hitOrigin = blastHitOrigin.position;
 
+        float blastWidth = blastData.GetBlastWidth(Level);
+        float damage = playerStats.AttackDamage * blastData.GetDamageMultiplier(Level);
+
         PlayBlastVFX(blastVFXOrigin.position, direction);
 
         Vector3 center = hitOrigin + direction * (blastData.BlastLength * 0.5f);
         center.y += blastData.HitHeight * 0.5f;
 
         Vector3 halfExtents = new Vector3(
-            blastData.BlastWidth * 0.5f,
+            blastWidth * 0.5f,
             blastData.HitHeight * 0.5f,
             blastData.BlastLength * 0.5f
         );
@@ -120,13 +123,12 @@ public class PlayerBlastAbility : PlayerAbility
         {
             EnemyManager enemy = hit.GetComponentInParent<EnemyManager>();
 
-            if (enemy == null)
+            if (enemy == null || !enemy.IsAlive)
                 continue;
 
             if (!damagedEnemies.Add(enemy))
                 continue;
 
-            float damage = playerStats.AttackDamage * blastData.DamageMultiplier;
             enemy.TakeDamage(damage);
         }
     }
@@ -142,6 +144,9 @@ public class PlayerBlastAbility : PlayerAbility
             Quaternion.LookRotation(direction)
         );
 
+        float scaleMultiplier = blastData.GetVFXScaleMultiplier(Level);
+        vfx.transform.localScale *= scaleMultiplier;
+
         Destroy(vfx, blastVFXLifetime);
     }
 
@@ -151,9 +156,12 @@ public class PlayerBlastAbility : PlayerAbility
             return;
 
         Vector3 direction = transform.forward;
+        float blastWidth = blastData.GetBlastWidth(Level);
 
         Vector3 center = blastHitOrigin.position + direction * (blastData.BlastLength * 0.5f);
         center.y += blastData.HitHeight * 0.5f;
+
+        Gizmos.color = Level >= 3 ? Color.yellow : Color.green;
 
         Gizmos.matrix = Matrix4x4.TRS(
             center,
@@ -164,10 +172,12 @@ public class PlayerBlastAbility : PlayerAbility
         Gizmos.DrawWireCube(
             Vector3.zero,
             new Vector3(
-                blastData.BlastWidth,
+                blastWidth,
                 blastData.HitHeight,
                 blastData.BlastLength
             )
         );
+
+        Gizmos.matrix = Matrix4x4.identity;
     }
 }

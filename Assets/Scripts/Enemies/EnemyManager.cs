@@ -26,6 +26,9 @@ public class EnemyManager : MonoBehaviour
     private bool isDead;
 
     public EnemyState CurrentState => currentState;
+    public bool IsAlive => !isDead && enemyStats != null && !enemyStats.IsDead();
+    public bool IsInvulnerable => isInvulnerable;
+
 
     public event Action<EnemyManager> OnDied;
 

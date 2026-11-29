@@ -15,6 +15,7 @@ MonoBehaviour:
   abilityName: Spirit Ball
   abilityIcon: {fileID: 21300000, guid: 03a621986b56b7440bd8c34394b95e48, type: 3}
   level1Description: Lob an explosive orb that damages and knocks back nearby enemies
+    after a delay
   level2Description: Increases explosion knockback
   level3Description: Explodes instantly at the target location
   cooldown: 7
@@ -25,3 +26,5 @@ MonoBehaviour:
   knockbackDistance: 4
   knockbackDuration: 0.3
   arcHeight: 4
+  explosionDelay: 1
+  upgradedKnockbackMultiplier: 1.5

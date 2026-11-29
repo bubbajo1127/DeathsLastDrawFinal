@@ -17,7 +17,7 @@ public class PlayerProjectile : MonoBehaviour
 
     private void Update()
     {
-        if (target == null)
+        if (target == null || !target.IsAlive)
         {
             Destroy(gameObject);
             return;
@@ -45,9 +45,10 @@ public class PlayerProjectile : MonoBehaviour
 
     private void HitTarget()
     {
-        if (target == null) return;
-
-        target.TakeDamage(damage);
+        if (target != null && target.IsAlive)
+        {
+            target.TakeDamage(damage);
+        }
 
         Destroy(gameObject);
     }

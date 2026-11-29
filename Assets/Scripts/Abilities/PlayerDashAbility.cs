@@ -8,6 +8,8 @@ public class PlayerDashAbility : PlayerAbility
     [SerializeField] private PlayerMovement playerMovement;
     [SerializeField] private PlayerAnimator playerAnimation;
     [SerializeField] private PlayerStats playerStats;
+    [SerializeField] private PlayerAttack playerAttack;
+    [SerializeField] private BasicAttackModifiers basicAttackModifiers;
 
     public override AbilityData Data => dashData;
 
@@ -19,7 +21,7 @@ public class PlayerDashAbility : PlayerAbility
         if (playerStats.IsDead())
             return false;
 
-        if (playerMovement.IsDashing)
+        if (playerMovement.IsDashing || playerMovement.IsKnockedBack)
             return false;
 
         if (IsOnCooldown)
@@ -42,11 +44,31 @@ public class PlayerDashAbility : PlayerAbility
         if (direction.sqrMagnitude <= 0.001f)
             return false;
 
+        playerAttack.CancelAttackWindup();
+
         playerAnimation.PlayDash();
         playerMovement.Dash(direction, dashData.DashDistance, dashData.DashDuration);
 
         StartCooldown(dashData.Cooldown);
 
+        ApplyDashUpgrade();
+
         return true;
+    }
+
+    private void ApplyDashUpgrade()
+    {
+        if (Level >= 3)
+        {
+            basicAttackModifiers.ArmNextAttack(
+                dashData.EmpoweredDamageMultiplier,
+                dashData.SecondaryDamageMultiplier,
+                dashData.SecondaryTargetRadius
+            );
+        }
+        else if (Level >= 2)
+        {
+            basicAttackModifiers.ArmNextAttack(dashData.EmpoweredDamageMultiplier);
+        }
     }
 }

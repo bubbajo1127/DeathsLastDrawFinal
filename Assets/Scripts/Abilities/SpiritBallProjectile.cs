@@ -18,8 +18,13 @@ public class SpiritBallProjectile : MonoBehaviour
     private float knockbackDuration;
     private float travelProgress;
 
+    private float explosionDelay;
+    private float explosionTime;
+
     private LayerMask enemyLayer;
+
     private bool initialized;
+    private bool hasLanded;
 
     public void Initialize(
         Vector3 target,
@@ -29,7 +34,8 @@ public class SpiritBallProjectile : MonoBehaviour
         float radius,
         float knockback,
         float knockbackTime,
-        LayerMask layer)
+        LayerMask layer,
+        float delay)
     {
         startPosition = transform.position;
         targetPosition = target;
@@ -42,7 +48,10 @@ public class SpiritBallProjectile : MonoBehaviour
         knockbackDuration = knockbackTime;
         enemyLayer = layer;
 
+        explosionDelay = Mathf.Max(0f, delay);
+
         travelProgress = 0f;
+        hasLanded = false;
         initialized = true;
     }
 
@@ -51,11 +60,22 @@ public class SpiritBallProjectile : MonoBehaviour
         if (!initialized)
             return;
 
+        if (hasLanded)
+        {
+            HandleExplosionDelay();
+            return;
+        }
+
+        HandleTravel();
+    }
+
+    private void HandleTravel()
+    {
         float distance = Vector3.Distance(startPosition, targetPosition);
 
         if (distance <= 0.01f)
         {
-            Explode();
+            Land();
             return;
         }
 
@@ -65,16 +85,41 @@ public class SpiritBallProjectile : MonoBehaviour
         Vector3 position = Vector3.Lerp(startPosition, targetPosition, travelProgress);
 
         float arc = 4f * arcHeight * travelProgress * (1f - travelProgress);
+
         position.y += arc;
 
         transform.position = position;
 
         if (travelProgress >= 1f)
+            Land();
+    }
+
+    private void Land()
+    {
+        hasLanded = true;
+
+        transform.position = targetPosition;
+
+        if (explosionDelay <= 0f)
+        {
+            Explode();
+            return;
+        }
+
+        explosionTime = Time.time + explosionDelay;
+    }
+
+    private void HandleExplosionDelay()
+    {
+        if (Time.time >= explosionTime)
             Explode();
     }
 
     private void Explode()
     {
+        if (!initialized)
+            return;
+
         initialized = false;
 
         if (explosionVFXPrefab != null)
@@ -100,13 +145,16 @@ public class SpiritBallProjectile : MonoBehaviour
         {
             EnemyManager enemy = hit.GetComponentInParent<EnemyManager>();
 
-            if (enemy == null)
+            if (enemy == null || !enemy.IsAlive)
                 continue;
 
             if (!hitEnemies.Add(enemy))
                 continue;
 
             enemy.TakeDamage(damage);
+
+            if (!enemy.IsAlive)
+                continue;
 
             EnemyMovement enemyMovement = enemy.GetComponent<EnemyMovement>();
 

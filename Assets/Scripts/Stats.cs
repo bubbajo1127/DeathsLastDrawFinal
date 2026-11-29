@@ -12,21 +12,17 @@ public class Stats : MonoBehaviour
     [Header("Movement")]
     [SerializeField] private float movementSpeed = 5f;
 
-    // Current health is runtime information, so it isn't directly edited
-    // in the Inspector.
     public float CurrentHealth { get; private set; }
 
-    public float MaxHealth => maxHealth;
-    public float AttackDamage => attackDamage;
-    public float MovementSpeed => movementSpeed;
+    public virtual float MaxHealth => maxHealth;
+    public virtual float AttackDamage => attackDamage;
+    public virtual float MovementSpeed => movementSpeed;
 
-    // Sends:
-    // CurrentHealth, MaxHealth
     public event Action<float, float> OnHealthChanged;
 
     protected virtual void Awake()
     {
-        CurrentHealth = maxHealth;
+        CurrentHealth = MaxHealth;
     }
 
     public virtual void TakeDamage(float damage)
@@ -37,21 +33,11 @@ public class Stats : MonoBehaviour
         if (IsDead())
             return;
 
-        CurrentHealth -= damage;
+        CurrentHealth = Mathf.Max(CurrentHealth - damage, 0f);
 
-        // Prevent health from going below zero.
-        CurrentHealth = Mathf.Max(CurrentHealth, 0f);
+        OnHealthChanged?.Invoke(CurrentHealth, MaxHealth);
 
-        // Tell anything listening that health changed.
-        OnHealthChanged?.Invoke(
-            CurrentHealth,
-            MaxHealth
-        );
-
-        Debug.Log(
-            $"{gameObject.name} took {damage} damage. " +
-            $"Health: {CurrentHealth}/{MaxHealth}"
-        );
+        Debug.Log($"{gameObject.name} took {damage} damage. Health: {CurrentHealth}/{MaxHealth}");
     }
 
     public virtual void Heal(float amount)
@@ -62,19 +48,24 @@ public class Stats : MonoBehaviour
         if (IsDead())
             return;
 
-        CurrentHealth += amount;
+        CurrentHealth = Mathf.Min(CurrentHealth + amount, MaxHealth);
 
-        // Prevent health from going above max health.
-        CurrentHealth = Mathf.Min(
-            CurrentHealth,
-            MaxHealth
-        );
+        OnHealthChanged?.Invoke(CurrentHealth, MaxHealth);
+    }
 
-        // Tell anything listening that health changed.
-        OnHealthChanged?.Invoke(
-            CurrentHealth,
-            MaxHealth
-        );
+    protected void AdjustHealthForMaxHealthChange(float previousMaxHealth)
+    {
+        if (Mathf.Approximately(previousMaxHealth, MaxHealth))
+            return;
+
+        if (!IsDead())
+        {
+            float healthIncrease = Mathf.Max(0f, MaxHealth - previousMaxHealth);
+
+            CurrentHealth = Mathf.Clamp(CurrentHealth + healthIncrease, 0f, MaxHealth);
+        }
+
+        OnHealthChanged?.Invoke(CurrentHealth, MaxHealth);
     }
 
     public bool IsDead()

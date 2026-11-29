@@ -46,7 +46,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyProjectile
   moveSpeed: 14
-  hitRadius: 0.35
+  hitRadius: 1
   lifetime: 5
   playerLayer:
     serializedVersion: 2

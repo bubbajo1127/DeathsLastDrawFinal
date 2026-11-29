@@ -10,6 +10,7 @@ public class RunManager : MonoBehaviour
     [SerializeField] private DungeonManager dungeonManager;
     [SerializeField] private PlayerAbilityManager playerAbilityManager;
     [SerializeField] private RewardSelectionUI rewardSelectionUI;
+    [SerializeField] private PlayerStats playerStats;
 
     [Header("Power Upgrades")]
     [SerializeField] private PowerUpgradeData[] powerUpgradePool;
@@ -43,10 +44,21 @@ public class RunManager : MonoBehaviour
         if (!dungeonManager.RoomGenerationEnabled)
             return;
 
+        if (playerStats == null)
+        {
+            Debug.LogError("RunManager is missing PlayerStats.");
+            return;
+        }
+
         CurrentRoomNumber = 0;
         PendingRewardCategory = RewardCategory.None;
 
         selectedPowerUpgrades.Clear();
+        playerStats.ResetRunUpgrades();
+
+        BasicAttackModifiers attackModifiers = playerStats.GetComponent<BasicAttackModifiers>();
+        if (attackModifiers != null)
+            attackModifiers.Clear();
 
         dungeonManager.InitializeRoomPool();
 
@@ -382,9 +394,9 @@ public class RunManager : MonoBehaviour
 
         selectedPowerUpgrades.Add(upgrade);
 
-        Debug.Log($"Power upgrade selected: {upgrade.UpgradeName}");
+        playerStats.ApplyPowerUpgrades(selectedPowerUpgrades);
 
-        // Actual stat modification will be implemented in Step 4.
+        Debug.Log($"Power upgrade selected: {upgrade.UpgradeName}");
 
         CompleteRoomReward(spawner);
     }

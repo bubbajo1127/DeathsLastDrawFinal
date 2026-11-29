@@ -94,6 +94,8 @@ public class PlayerSpiritBallAbility : PlayerAbility
         throwPending = false;
 
         float damage = playerStats.AttackDamage * spiritBallData.DamageMultiplier;
+        float knockbackDistance = spiritBallData.GetKnockbackDistance(Level);
+        float explosionDelay = spiritBallData.GetExplosionDelay(Level);
 
         SpiritBallProjectile projectile = Instantiate(
             projectilePrefab,
@@ -107,9 +109,10 @@ public class PlayerSpiritBallAbility : PlayerAbility
             spiritBallData.ArcHeight,
             damage,
             spiritBallData.ExplosionRadius,
-            spiritBallData.KnockbackDistance,
+            knockbackDistance,
             spiritBallData.KnockbackDuration,
-            enemyLayer
+            enemyLayer,
+            explosionDelay
         );
     }
 }

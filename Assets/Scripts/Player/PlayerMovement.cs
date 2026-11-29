@@ -26,8 +26,24 @@ public class PlayerMovement : MonoBehaviour
         navMeshAgent = GetComponent<NavMeshAgent>();
 
         navMeshAgent.stoppingDistance = stoppingDistance;
-        navMeshAgent.speed = playerStats.MovementSpeed;
         navMeshAgent.updateRotation = true;
+    }
+
+    private void OnEnable()
+    {
+        playerStats.OnStatsChanged += RefreshMovementSpeed;
+
+        RefreshMovementSpeed();
+    }
+
+    private void OnDisable()
+    {
+        playerStats.OnStatsChanged -= RefreshMovementSpeed;
+    }
+
+    private void RefreshMovementSpeed()
+    {
+        navMeshAgent.speed = playerStats.MovementSpeed;
     }
 
     private void Update()

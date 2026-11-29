@@ -84,7 +84,8 @@ public class PlayerChargedShotAbility : PlayerAbility
 
         shotPending = false;
 
-        float damage = playerStats.AttackDamage * chargedShotData.DamageMultiplier;
+        float damage = playerStats.AttackDamage * chargedShotData.GetDamageMultiplier(Level);
+        bool canPierce = chargedShotData.CanPierce(Level);
 
         ChargedShotProjectile projectile = Instantiate(
             projectilePrefab,
@@ -98,7 +99,8 @@ public class PlayerChargedShotAbility : PlayerAbility
             chargedShotData.ProjectileSpeed,
             chargedShotData.MaxDistance,
             chargedShotData.HitRadius,
-            enemyLayer
+            enemyLayer,
+            canPierce
         );
     }
 }

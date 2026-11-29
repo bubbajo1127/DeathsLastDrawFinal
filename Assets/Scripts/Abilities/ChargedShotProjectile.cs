@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class ChargedShotProjectile : MonoBehaviour
@@ -13,7 +14,11 @@ public class ChargedShotProjectile : MonoBehaviour
     private float hitRadius;
     private float distanceTraveled;
     private LayerMask enemyLayer;
+
     private bool initialized;
+    private bool canPierce;
+
+    private readonly HashSet<EnemyManager> hitEnemies = new HashSet<EnemyManager>();
 
     public void Initialize(
         Vector3 direction,
@@ -21,7 +26,8 @@ public class ChargedShotProjectile : MonoBehaviour
         float speed,
         float distance,
         float radius,
-        LayerMask layer)
+        LayerMask layer,
+        bool pierceEnemies = false)
     {
         moveDirection = direction.normalized;
         damage = projectileDamage;
@@ -29,6 +35,11 @@ public class ChargedShotProjectile : MonoBehaviour
         maxDistance = distance;
         hitRadius = radius;
         enemyLayer = layer;
+        canPierce = pierceEnemies;
+
+        distanceTraveled = 0f;
+        hitEnemies.Clear();
+
         initialized = true;
 
         transform.rotation = Quaternion.LookRotation(moveDirection);
@@ -39,28 +50,52 @@ public class ChargedShotProjectile : MonoBehaviour
         if (!initialized)
             return;
 
-        float moveDistance = moveSpeed * Time.deltaTime;
+        float remainingDistance = maxDistance - distanceTraveled;
 
-        if (Physics.SphereCast(
+        if (remainingDistance <= 0f)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        float moveDistance = Mathf.Min(moveSpeed * Time.deltaTime, remainingDistance);
+
+        if (moveDistance <= 0f)
+            return;
+
+        // Check enemies already overlapping the projectile.
+        Collider[] overlaps = Physics.OverlapSphere(
+            transform.position,
+            hitRadius,
+            enemyLayer,
+            QueryTriggerInteraction.Collide
+        );
+
+        foreach (Collider overlap in overlaps)
+        {
+            if (TryHitEnemy(overlap, overlap.ClosestPoint(transform.position)))
+                return;
+        }
+
+        // Check enemies along the projectile's movement path.
+        RaycastHit[] hits = Physics.SphereCastAll(
             transform.position,
             hitRadius,
             moveDirection,
-            out RaycastHit hit,
             moveDistance,
             enemyLayer,
-            QueryTriggerInteraction.Collide))
+            QueryTriggerInteraction.Collide
+        );
+
+        // Process enemies in order of distance.
+        System.Array.Sort(hits, (a, b) => a.distance.CompareTo(b.distance));
+
+        foreach (RaycastHit hit in hits)
         {
-            transform.position = hit.point;
+            Vector3 impactPosition = hit.distance > 0f ? hit.point : hit.collider.ClosestPoint(transform.position);
 
-            EnemyManager enemy = hit.collider.GetComponentInParent<EnemyManager>();
-
-            if (enemy != null)
-                enemy.TakeDamage(damage);
-
-            PlayImpactVFX();
-
-            Destroy(gameObject);
-            return;
+            if (TryHitEnemy(hit.collider, impactPosition))
+                return;
         }
 
         transform.position += moveDirection * moveDistance;
@@ -70,12 +105,40 @@ public class ChargedShotProjectile : MonoBehaviour
             Destroy(gameObject);
     }
 
-    private void PlayImpactVFX()
+    private bool TryHitEnemy(Collider hitCollider, Vector3 impactPosition)
+    {
+        EnemyManager enemy = hitCollider.GetComponentInParent<EnemyManager>();
+
+        if (enemy == null || !enemy.IsAlive)
+            return false;
+
+        if (!hitEnemies.Add(enemy))
+            return false;
+
+        enemy.TakeDamage(damage);
+
+        PlayImpactVFX(impactPosition);
+
+        if (!canPierce)
+        {
+            Destroy(gameObject);
+            return true;
+        }
+
+        return false;
+    }
+
+    private void PlayImpactVFX(Vector3 position)
     {
         if (impactVFXPrefab == null)
             return;
 
-        GameObject vfx = Instantiate(impactVFXPrefab, transform.position, transform.rotation);
+        GameObject vfx = Instantiate(
+            impactVFXPrefab,
+            position,
+            transform.rotation
+        );
+
         Destroy(vfx, impactVFXLifetime);
     }
 
