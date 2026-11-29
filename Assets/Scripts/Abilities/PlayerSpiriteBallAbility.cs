@@ -115,4 +115,9 @@ public class PlayerSpiritBallAbility : PlayerAbility
             explosionDelay
         );
     }
+
+    public override void CancelPendingCast()
+    {
+        throwPending = false;
+    }
 }

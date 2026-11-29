@@ -11,6 +11,7 @@ public class RunManager : MonoBehaviour
     [SerializeField] private PlayerAbilityManager playerAbilityManager;
     [SerializeField] private RewardSelectionUI rewardSelectionUI;
     [SerializeField] private PlayerStats playerStats;
+    [SerializeField] private RoomTransitionManager roomTransitionManager;
 
     [Header("Power Upgrades")]
     [SerializeField] private PowerUpgradeData[] powerUpgradePool;
@@ -75,6 +76,9 @@ public class RunManager : MonoBehaviour
         if (CurrentRoomType == RunRoomType.Boss)
             return;
 
+        if (roomTransitionManager != null && roomTransitionManager.IsPlayerInForcedMovement)
+            return;
+
         if (dungeonManager.IsNextRoomBoss)
         {
             PendingRewardCategory = RewardCategory.None;
@@ -133,18 +137,56 @@ public class RunManager : MonoBehaviour
 
     private void LoadNextRoom()
     {
-        SetState(RunState.LoadingRoom);
+        if (State == RunState.LoadingRoom)
+            return;
 
-        if (!dungeonManager.TryLoadNextRoom(out RunRoomType roomType))
+        if (roomTransitionManager == null)
         {
+            Debug.LogError("RunManager is missing RoomTransitionManager.");
             SetState(RunState.LoadFailed);
             return;
         }
 
+        SetState(RunState.LoadingRoom);
+
+        CancelPendingAbilityCasts();
+
+        bool startBlack = CurrentRoomNumber == 0;
+
+        if (!roomTransitionManager.TryBegin(
+            LoadRoomWhileBlack,
+            FinishRoomLoad,
+            startBlack))
+        {
+            Debug.LogError("Failed to begin room transition.");
+            SetState(RunState.LoadFailed);
+        }
+    }
+
+    private bool LoadRoomWhileBlack()
+    {
+        CancelPendingAbilityCasts();
+
+        RoomTransient.ClearAll();
+
+        if (!dungeonManager.TryLoadNextRoom(out RunRoomType roomType))
+            return false;
+
         CurrentRoomType = roomType;
         CurrentRoomNumber++;
 
-        Debug.Log($"Entered Room {CurrentRoomNumber}: {CurrentRoomType}");
+        Debug.Log($"Loaded Room {CurrentRoomNumber}: {CurrentRoomType}");
+
+        return true;
+    }
+
+    private void FinishRoomLoad(bool success)
+    {
+        if (!success)
+        {
+            SetState(RunState.LoadFailed);
+            return;
+        }
 
         SetState(RunState.InRoom);
 
@@ -165,6 +207,8 @@ public class RunManager : MonoBehaviour
                 return;
             }
         }
+
+        Debug.Log($"Entered Room {CurrentRoomNumber}: {CurrentRoomType}");
 
         OnRoomEntered?.Invoke();
     }
@@ -479,5 +523,16 @@ public class RunManager : MonoBehaviour
         Debug.Log($"Run State: {State}");
 
         OnStateChanged?.Invoke(State);
+    }
+
+    private void CancelPendingAbilityCasts()
+    {
+        foreach (AbilityType abilityType in Enum.GetValues(typeof(AbilityType)))
+        {
+            PlayerAbility ability = playerAbilityManager.GetAbility(abilityType);
+
+            if (ability != null)
+                ability.CancelPendingCast();
+        }
     }
 }

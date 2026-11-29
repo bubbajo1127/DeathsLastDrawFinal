@@ -180,7 +180,16 @@ public class DungeonManager : MonoBehaviour
         }
 
         if (playerAgent.isOnNavMesh)
+        {
             playerAgent.ResetPath();
+            playerAgent.velocity = Vector3.zero;
+
+            if (playerAgent.updatePosition)
+            {
+                playerAgent.updatePosition = false;
+                playerAgent.updatePosition = true;
+            }
+        }
 
         if (cameraFollow != null)
             cameraFollow.SnapToTarget();
@@ -193,7 +202,10 @@ public class DungeonManager : MonoBehaviour
         if (currentRoom == null)
             return;
 
+        currentRoom.gameObject.SetActive(false);
+
         Destroy(currentRoom.gameObject);
+
         currentRoom = null;
     }
 }

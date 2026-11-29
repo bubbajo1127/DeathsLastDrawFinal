@@ -84,6 +84,7 @@ GameObject:
   - component: {fileID: 457848405189265836}
   - component: {fileID: 5230247056531556468}
   - component: {fileID: 8558274495564573266}
+  - component: {fileID: 2760775372995500805}
   - component: {fileID: 4185825452602719756}
   - component: {fileID: 359473676901665360}
   m_Layer: 7
@@ -211,9 +212,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAttack
   movement: {fileID: 6032663267155892902}
   playerStats: {fileID: 8392618237741474725}
+  basicAttackModifiers: {fileID: 2760775372995500805}
   projectilePrefab: {fileID: 7089824999751572010, guid: 595429976368ed946804af12e934e89c, type: 3}
   projectileSpawnPoint: {fileID: 2040559546978710097}
   playerAnimator: {fileID: 4739061261419999087}
+  enemyLayer:
+    serializedVersion: 2
+    m_Bits: 256
 --- !u!114 &4739061261419999087
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -228,7 +233,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimator
   animator: {fileID: 359473676901665360}
   navMeshAgent: {fileID: 4185825452602719756}
+  playerStats: {fileID: 8392618237741474725}
   animationDampTime: 0.1
+  referenceAttackSpeed: 1.5
+  referenceMovementSpeed: 5
+  movementAnimationScaling: 0.5
 --- !u!114 &9212524206042980522
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -258,9 +267,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStats
   maxHealth: 100
-  attackDamage: 100
+  attackDamage: 50
   movementSpeed: 6
-  attackRange: 13
+  attackRange: 6
   attackSpeed: 1
   damageReduction: 0.51
   mana: 100
@@ -316,6 +325,8 @@ MonoBehaviour:
   playerMovement: {fileID: 6032663267155892902}
   playerAnimation: {fileID: 4739061261419999087}
   playerStats: {fileID: 8392618237741474725}
+  playerAttack: {fileID: 7762906449733731369}
+  basicAttackModifiers: {fileID: 2760775372995500805}
 --- !u!114 &457848405189265836
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -384,6 +395,18 @@ MonoBehaviour:
   enemyLayer:
     serializedVersion: 2
     m_Bits: 256
+--- !u!114 &2760775372995500805
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5071407156088434854}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7cc50f009b75cb4bbc01015b7cc4b38, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BasicAttackModifiers
 --- !u!195 &4185825452602719756
 NavMeshAgent:
   m_ObjectHideFlags: 0

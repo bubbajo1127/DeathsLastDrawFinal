@@ -48,4 +48,8 @@ public abstract class PlayerAbility : MonoBehaviour
 
         return true;
     }
+
+    public virtual void CancelPendingCast()
+    {
+    }
 }

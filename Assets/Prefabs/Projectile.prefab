@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2851357745252684114}
   - component: {fileID: 7089824999751572010}
+  - component: {fileID: 6674061490828293491}
   m_Layer: 0
   m_Name: Projectile
   m_TagString: Untagged
@@ -47,6 +48,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerProjectile
   moveSpeed: 20
   hitDistance: 0.5
+--- !u!114 &6674061490828293491
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5733255055594580891}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16853bd24129edc4499dc2585d40c0dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoomTransient
 --- !u!1001 &247275673441754085
 PrefabInstance:
   m_ObjectHideFlags: 0

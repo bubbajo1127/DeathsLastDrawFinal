@@ -10,6 +10,7 @@ public class PlayerAnimator : MonoBehaviour
 
     [Header("Animation Settings")]
     [SerializeField] private float animationDampTime = 0.1f;
+    [SerializeField] private string idleStateName = "Base Layer.Locomotion";
 
     [Header("Animation Speed Scaling")]
     [SerializeField] private float referenceAttackSpeed = 1f;
@@ -66,6 +67,28 @@ public class PlayerAnimator : MonoBehaviour
         }
 
         animator.SetFloat(SpeedHash, normalizedSpeed, animationDampTime, Time.deltaTime);
+    }
+
+    public void ResetToIdle()
+    {
+        int idleStateHash = Animator.StringToHash(idleStateName);
+
+        if (!animator.HasState(0, idleStateHash))
+        {
+            Debug.LogWarning($"Animator state '{idleStateName}' was not found.");
+            return;
+        }
+
+        foreach (AnimatorControllerParameter parameter in animator.parameters)
+        {
+            if (parameter.type == AnimatorControllerParameterType.Trigger)
+                animator.ResetTrigger(parameter.nameHash);
+        }
+
+        animator.SetFloat("Speed", 0f);
+
+        animator.Play(idleStateHash, 0, 0f);
+        animator.Update(0f);
     }
 
     public void PlayShoot()

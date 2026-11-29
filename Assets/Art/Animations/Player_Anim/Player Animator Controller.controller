@@ -244,7 +244,7 @@ AnimatorController:
     m_Controller: {fileID: 9100000}
   m_AnimatorLayers:
   - serializedVersion: 5
-    m_Name: Locomotion
+    m_Name: Base
     m_StateMachine: {fileID: 6236334176984486134}
     m_Mask: {fileID: 0}
     m_Motions: []
@@ -466,7 +466,7 @@ AnimatorStateMachine:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Locomotion
+  m_Name: Base
   m_ChildStates:
   - serializedVersion: 1
     m_State: {fileID: 8419954349416657116}

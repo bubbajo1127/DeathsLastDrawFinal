@@ -180,4 +180,9 @@ public class PlayerBlastAbility : PlayerAbility
 
         Gizmos.matrix = Matrix4x4.identity;
     }
+
+    public override void CancelPendingCast()
+    {
+        blastPending = false;
+    }
 }

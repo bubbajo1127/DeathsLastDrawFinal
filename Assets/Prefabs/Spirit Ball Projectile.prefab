@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6885147868238493955}
   - component: {fileID: 2469225830255935432}
+  - component: {fileID: 1290935184173090518}
   m_Layer: 0
   m_Name: Spirit Ball Projectile
   m_TagString: Untagged
@@ -47,6 +48,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SpiritBallProjectile
   explosionVFXPrefab: {fileID: 1299586717950946, guid: 5740ae2e014a8b14886dad7e67951070, type: 3}
   explosionVFXLifetime: 2
+--- !u!114 &1290935184173090518
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5927883635519894300}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16853bd24129edc4499dc2585d40c0dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoomTransient
 --- !u!1001 &7452636959992604722
 PrefabInstance:
   m_ObjectHideFlags: 0

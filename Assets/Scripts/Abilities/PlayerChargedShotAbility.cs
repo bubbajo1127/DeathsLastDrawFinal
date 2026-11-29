@@ -103,4 +103,9 @@ public class PlayerChargedShotAbility : PlayerAbility
             canPierce
         );
     }
+
+    public override void CancelPendingCast()
+    {
+        shotPending = false;
+    }
 }

@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2825201910045046541}
   - component: {fileID: 121642413562668334}
+  - component: {fileID: 1725985823452086853}
   m_Layer: 0
   m_Name: ChargedShotProjectile
   m_TagString: Untagged
@@ -47,6 +48,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ChargedShotProjectile
   impactVFXPrefab: {fileID: 1367524815892938, guid: 40f5e004d2504a04db181f5453658776, type: 3}
   impactVFXLifetime: 2
+--- !u!114 &1725985823452086853
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7892784633787341152}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16853bd24129edc4499dc2585d40c0dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoomTransient
 --- !u!1001 &2722547420137823443
 PrefabInstance:
   m_ObjectHideFlags: 0
