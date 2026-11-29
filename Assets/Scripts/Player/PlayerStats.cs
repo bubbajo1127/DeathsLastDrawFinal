@@ -11,7 +11,6 @@ public class PlayerStats : Stats
 
     [Header("Player Resources")]
     [SerializeField] private float mana = 100f;
-    [SerializeField] private int coins = 0;
 
     private const float MaxDamageReduction = 0.75f;
 
@@ -34,7 +33,8 @@ public class PlayerStats : Stats
     public float DamageReduction => Mathf.Clamp(damageReduction + additionalDamageReduction + runModifiers.DamageReductionPercent / 100f, 0f, MaxDamageReduction);
 
     public float Mana => mana;
-    public int Coins => coins;
+
+    public event Action<float> OnDamageTaken;
 
     public event Action OnStatsChanged;
 
@@ -76,21 +76,6 @@ public class PlayerStats : Stats
         mana += amount;
     }
 
-    public void AddCoins(int amount)
-    {
-        if (amount <= 0) return;
-
-        coins += amount;
-    }
-
-    public bool SpendCoins(int amount)
-    {
-        if (amount <= 0 || coins < amount) return false;
-
-        coins -= amount;
-        return true;
-    }
-
     // ADDITIONAL RUNTIME MODIFIERS
 
     public void IncreaseAttackRange(float amount)
@@ -127,9 +112,15 @@ public class PlayerStats : Stats
         if (damage <= 0f || IsDead())
             return;
 
+        float previousHealth = CurrentHealth;
         float finalDamage = damage * (1f - DamageReduction);
 
         base.TakeDamage(finalDamage);
+
+        float actualDamage = previousHealth - CurrentHealth;
+
+        if (actualDamage > 0f)
+            OnDamageTaken?.Invoke(actualDamage);
 
         if (IsDead())
         {

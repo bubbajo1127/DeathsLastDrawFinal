@@ -31,10 +31,39 @@ public class RunManager : MonoBehaviour
     public event Action OnRunVictory;
     public event Action OnRunDefeat;
 
+    private bool tookDamageThisRoom;
+    private bool roomGoldAwarded;
+    public bool IsRoomHitless => !tookDamageThisRoom;
+
     private void Start()
     {
         if (dungeonManager.RoomGenerationEnabled)
             StartRun();
+    }
+
+    private void OnEnable()
+    {
+        if (playerStats != null)
+            playerStats.OnDamageTaken += HandlePlayerDamage;
+    }
+
+    private void OnDisable()
+    {
+        if (playerStats != null)
+            playerStats.OnDamageTaken -= HandlePlayerDamage;
+    }
+
+    private void HandlePlayerDamage(float damage)
+    {
+        if (State != RunState.InRoom || damage <= 0f)
+            return;
+
+        if (tookDamageThisRoom)
+            return;
+
+        tookDamageThisRoom = true;
+
+        Debug.Log("Hitless room bonus lost.");
     }
 
     public void StartRun()
@@ -51,8 +80,16 @@ public class RunManager : MonoBehaviour
             return;
         }
 
+        if (GoldManager.Instance == null)
+        {
+            Debug.LogError("RunManager cannot find GoldManager.");
+            return;
+        }
+
         CurrentRoomNumber = 0;
         PendingRewardCategory = RewardCategory.None;
+
+        GoldManager.Instance.BeginRun();
 
         selectedPowerUpgrades.Clear();
         playerStats.ResetRunUpgrades();
@@ -188,6 +225,9 @@ public class RunManager : MonoBehaviour
             return;
         }
 
+        tookDamageThisRoom = false;
+        roomGoldAwarded = false;
+
         SetState(RunState.InRoom);
 
         if (CurrentRoomType != RunRoomType.Boss)
@@ -225,13 +265,18 @@ public class RunManager : MonoBehaviour
 
         SetState(RunState.SelectingRoomReward);
 
+        AwardCurrentRoomGold();
+
         OnRoomCleared?.Invoke();
 
         bool rewardOpened;
 
         if (CurrentRoomType == RunRoomType.Starting)
         {
-            rewardOpened = rewardSelectionUI.ShowInitialAbilitySelection(playerAbilityManager, SelectInitialAbility);
+            rewardOpened = rewardSelectionUI.ShowInitialAbilitySelection(
+                playerAbilityManager,
+                SelectInitialAbility
+            );
         }
         else
         {
@@ -500,6 +545,8 @@ public class RunManager : MonoBehaviour
 
         SetState(RunState.Victory);
 
+        AwardCurrentRoomGold();
+
         OnRunVictory?.Invoke();
     }
 
@@ -534,5 +581,29 @@ public class RunManager : MonoBehaviour
             if (ability != null)
                 ability.CancelPendingCast();
         }
+    }
+
+    private void AwardCurrentRoomGold()
+    {
+        if (roomGoldAwarded)
+            return;
+
+        if (GoldManager.Instance == null)
+        {
+            Debug.LogError("Cannot award room gold: GoldManager is missing.");
+            return;
+        }
+
+        roomGoldAwarded = true;
+
+        int reward = GoldManager.Instance.AwardRoomGold(
+            CurrentRoomType,
+            IsRoomHitless
+        );
+
+        Debug.Log(
+            $"Room {CurrentRoomNumber} reward: {reward} gold. " +
+            $"Hitless: {IsRoomHitless}"
+        );
     }
 }
