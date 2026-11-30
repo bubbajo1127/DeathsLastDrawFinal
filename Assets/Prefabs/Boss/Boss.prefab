@@ -162,7 +162,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BossProgressiveAOEAttack
   attackData: {fileID: 11400000, guid: 06b669eca7e91bb4b92f0a5c0fc06876, type: 2}
   aoeData: {fileID: 11400000, guid: ad734bc20372a744a9377ee672e05892, type: 2}
-  telegraphPrefab: {fileID: 0}
+  telegraphPrefab: {fileID: 7403879901692538473, guid: 66bf8d0fb6cf1f94faa4ee726365e199, type: 3}
   attackOrigin: {fileID: 487290290581259222}
   playerLayer:
     serializedVersion: 2

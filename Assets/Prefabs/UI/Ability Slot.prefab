@@ -175,7 +175,10 @@ MonoBehaviour:
   cooldownText: {fileID: 7657454152229571422}
   keybindText: {fileID: 4110522230616039032}
   abilityNameText: {fileID: 8283567770011324554}
-  levelIndicators: []
+  levelIndicators:
+  - {fileID: 567434048207437525}
+  - {fileID: 4228818622655705419}
+  - {fileID: 5294808347881667489}
   unlockedLevelColor: {r: 0.85, g: 0.67, b: 0.38, a: 1}
   lockedLevelColor: {r: 0.25, g: 0.22, b: 0.18, a: 1}
 --- !u!1 &2605600502805677105
@@ -793,10 +796,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Dash
+  m_text: Charged Shot
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 5c7a92cce04a5ee478f36d2f5b537e05, type: 2}
+  m_sharedMaterial: {fileID: 97671534423474389, guid: 5c7a92cce04a5ee478f36d2f5b537e05, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -820,8 +823,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 20
-  m_fontSizeBase: 20
+  m_fontSize: 19
+  m_fontSizeBase: 19
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18

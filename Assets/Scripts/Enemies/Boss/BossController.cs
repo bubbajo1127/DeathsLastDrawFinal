@@ -59,12 +59,17 @@ public class BossController : MonoBehaviour
         currentState = BossState.PhaseOne;
 
         bossStats.OnHealthChanged += HandleHealthChanged;
+
+        enemyManager.OnDied += HandleBossDied;
     }
 
     private void OnDestroy()
     {
         if (bossStats != null)
             bossStats.OnHealthChanged -= HandleHealthChanged;
+
+        if (enemyManager != null)
+            enemyManager.OnDied -= HandleBossDied;
     }
 
     private void Update()
@@ -119,6 +124,9 @@ public class BossController : MonoBehaviour
 
     private void HandleHealthChanged(float currentHealth, float maxHealth)
     {
+        if (currentHealth <= 0f)
+            return;
+
         if (currentState != BossState.PhaseOne)
             return;
 
@@ -165,5 +173,17 @@ public class BossController : MonoBehaviour
 
         enemyManager.SetInvulnerable(false);
         enemyManager.ForceKill();
+    }
+
+    private void HandleBossDied(EnemyManager enemy)
+    {
+        currentState = BossState.Dead;
+
+        CancelCurrentAttack();
+
+        RunManager runManager = FindFirstObjectByType<RunManager>();
+
+        if (runManager != null)
+            runManager.CompleteRun();
     }
 }

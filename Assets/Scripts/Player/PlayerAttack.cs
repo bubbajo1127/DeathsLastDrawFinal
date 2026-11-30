@@ -27,7 +27,7 @@ public class PlayerAttack : MonoBehaviour
 
     public void SetAttackTarget(EnemyManager enemy)
     {
-        if (enemy == null || !enemy.IsAlive)
+        if (playerStats.IsDead() || enemy == null || !enemy.IsAlive)
             return;
 
         if (currentEnemy != enemy)

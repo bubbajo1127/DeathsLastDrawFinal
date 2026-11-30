@@ -172,7 +172,7 @@ MonoBehaviour:
   enemyCombat: {fileID: 0}
   playerTarget: {fileID: 0}
   useStandardAI: 0
-  aimPoint: {fileID: 0}
+  aimPoint: {fileID: 753223987654810710}
 --- !u!1001 &1386004080525842007
 PrefabInstance:
   m_ObjectHideFlags: 0

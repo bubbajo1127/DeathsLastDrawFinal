@@ -7,13 +7,28 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private PlayerMovement playerMovement;
     [SerializeField] private PlayerAttack playerCombat;
     [SerializeField] private PlayerDoorInteraction doorInteraction;
+    [SerializeField] private PlayerAnimator playerAnimator;
 
     private void Update()
     {
+        if (inputManager.IsGameplayInputLocked)
+            return;
+
         if (!inputManager.RightClickPressed)
             return;
 
         HandleRightClick();
+    }
+
+    public void StopPlayerGameplay()
+    {
+        inputManager.SetGameplayInputLocked(true);
+
+        playerCombat.CancelAttack();
+        doorInteraction.CancelDoorInteraction();
+        playerMovement.CancelAllMovement();
+
+        playerAnimator.ResetToIdle();
     }
 
     private void HandleRightClick()

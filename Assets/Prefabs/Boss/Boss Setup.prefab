@@ -540,17 +540,9 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6438094571128959538}
     m_Modifications:
-    - target: {fileID: 2983044927799717771, guid: 7f32833d09fd79e428dd4e70a699c50b, type: 3}
-      propertyPath: telegraphPrefab
-      value: 
-      objectReference: {fileID: 0}
     - target: {fileID: 4472052807566994798, guid: 7f32833d09fd79e428dd4e70a699c50b, type: 3}
       propertyPath: m_Name
       value: Boss
-      objectReference: {fileID: 0}
-    - target: {fileID: 4472052807566994798, guid: 7f32833d09fd79e428dd4e70a699c50b, type: 3}
-      propertyPath: m_IsActive
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6599301560758744320, guid: 7f32833d09fd79e428dd4e70a699c50b, type: 3}
       propertyPath: 'turrets.Array.data[0]'

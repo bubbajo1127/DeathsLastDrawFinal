@@ -12,15 +12,23 @@ public class RunManager : MonoBehaviour
     [SerializeField] private RewardSelectionUI rewardSelectionUI;
     [SerializeField] private PlayerStats playerStats;
     [SerializeField] private RoomTransitionManager roomTransitionManager;
+    [SerializeField] private PlayerController playerController;
 
     [Header("Power Upgrades")]
     [SerializeField] private PowerUpgradeData[] powerUpgradePool;
+
+    [Header("Boss Encounter")]
+    [SerializeField] private GameObject bossSetupPrefab;
+    [SerializeField] private Transform bossSpawnPoint;
+
+    private GameObject activeBossSetup;
 
     private readonly List<PowerUpgradeData> selectedPowerUpgrades = new List<PowerUpgradeData>();
 
     public RunState State { get; private set; } = RunState.Inactive;
     public RunRoomType CurrentRoomType { get; private set; }
     public int CurrentRoomNumber { get; private set; }
+    public int RoomsCompleted { get; private set; }
 
     public RewardCategory PendingRewardCategory { get; private set; } = RewardCategory.None;
     public IReadOnlyList<PowerUpgradeData> SelectedPowerUpgrades => selectedPowerUpgrades;
@@ -44,13 +52,19 @@ public class RunManager : MonoBehaviour
     private void OnEnable()
     {
         if (playerStats != null)
+        {
             playerStats.OnDamageTaken += HandlePlayerDamage;
+            playerStats.OnDied += FailRun;
+        }
     }
 
     private void OnDisable()
     {
         if (playerStats != null)
+        {
             playerStats.OnDamageTaken -= HandlePlayerDamage;
+            playerStats.OnDied -= FailRun;
+        }
     }
 
     private void HandlePlayerDamage(float damage)
@@ -87,6 +101,7 @@ public class RunManager : MonoBehaviour
         }
 
         CurrentRoomNumber = 0;
+        RoomsCompleted = 0;
         PendingRewardCategory = RewardCategory.None;
 
         GoldManager.Instance.BeginRun();
@@ -247,6 +262,17 @@ public class RunManager : MonoBehaviour
                 return;
             }
         }
+        else
+        {
+            if (bossSetupPrefab == null || bossSpawnPoint == null)
+            {
+                Debug.LogError("Boss encounter references are missing.");
+                SetState(RunState.LoadFailed);
+                return;
+            }
+
+            activeBossSetup = Instantiate(bossSetupPrefab, bossSpawnPoint.position, bossSpawnPoint.rotation, bossSpawnPoint);
+        }
 
         Debug.Log($"Entered Room {CurrentRoomNumber}: {CurrentRoomType}");
 
@@ -263,11 +289,14 @@ public class RunManager : MonoBehaviour
         if (CurrentRoomType == RunRoomType.Boss)
             return;
 
+        RoomsCompleted++;
+
         SetState(RunState.SelectingRoomReward);
 
         AwardCurrentRoomGold();
 
         OnRoomCleared?.Invoke();
+
 
         bool rewardOpened;
 
@@ -543,19 +572,39 @@ public class RunManager : MonoBehaviour
         if (State != RunState.InRoom || CurrentRoomType != RunRoomType.Boss)
             return;
 
+        RoomsCompleted++;
+
         SetState(RunState.Victory);
 
         AwardCurrentRoomGold();
+
+        CancelPendingAbilityCasts();
+
+        playerController.StopPlayerGameplay();
+
+        Time.timeScale = 0f;
 
         OnRunVictory?.Invoke();
     }
 
     public void FailRun()
     {
-        if (State != RunState.InRoom && State != RunState.RoomCleared)
+        if (State != RunState.InRoom &&
+            State != RunState.RoomCleared &&
+            State != RunState.SelectingRoomReward &&
+            State != RunState.SelectingDoorReward)
             return;
 
         SetState(RunState.Defeat);
+
+        if (rewardSelectionUI.IsOpen)
+            rewardSelectionUI.Close();
+
+        CancelPendingAbilityCasts();
+
+        playerController.StopPlayerGameplay();
+
+        Time.timeScale = 0f;
 
         OnRunDefeat?.Invoke();
     }

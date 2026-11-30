@@ -61,13 +61,13 @@ public class PlayerMovement : MonoBehaviour
 
     public void MoveToPosition(Vector3 destination)
     {
-        if (IsDashing || IsKnockedBack) return;
+        if (playerStats.IsDead() || IsDashing || IsKnockedBack)
+            return;
 
-        if (NavMesh.SamplePosition(
-            destination,
-            out NavMeshHit navHit,
-            2f,
-            NavMesh.AllAreas))
+        if (!navMeshAgent.enabled || !navMeshAgent.isOnNavMesh)
+            return;
+
+        if (NavMesh.SamplePosition(destination, out NavMeshHit navHit, 2f, NavMesh.AllAreas))
         {
             navMeshAgent.stoppingDistance = stoppingDistance;
             navMeshAgent.SetDestination(navHit.position);
@@ -76,9 +76,11 @@ public class PlayerMovement : MonoBehaviour
 
     public void MoveToTarget(Transform target, float distance)
     {
-        if (target == null || IsKnockedBack || IsDashing) return;
+        if (playerStats.IsDead() || target == null || IsKnockedBack || IsDashing)
+            return;
 
-        if (!navMeshAgent.enabled || !navMeshAgent.isOnNavMesh) return;
+        if (!navMeshAgent.enabled || !navMeshAgent.isOnNavMesh)
+            return;
 
         navMeshAgent.stoppingDistance = Mathf.Max(0f, distance - interactionStoppingBuffer);
         navMeshAgent.SetDestination(target.position);
@@ -96,7 +98,30 @@ public class PlayerMovement : MonoBehaviour
 
     public void StopMovement()
     {
+        if (!navMeshAgent.enabled || !navMeshAgent.isOnNavMesh)
+            return;
+
         navMeshAgent.ResetPath();
+    }
+
+    public void CancelAllMovement()
+    {
+        if (dashRoutine != null)
+        {
+            StopCoroutine(dashRoutine);
+            dashRoutine = null;
+        }
+
+        if (knockbackCoroutine != null)
+        {
+            StopCoroutine(knockbackCoroutine);
+            knockbackCoroutine = null;
+        }
+
+        IsDashing = false;
+        IsKnockedBack = false;
+
+        StopMovement();
     }
 
     public bool IsMoving()
@@ -105,16 +130,15 @@ public class PlayerMovement : MonoBehaviour
     }
 
     //PLAYER KNOCKBACK
-    public void ApplyKnockback(Vector3 direction,float distance,float duration)
+    public void ApplyKnockback(Vector3 direction, float distance, float duration)
     {
-        if (knockbackCoroutine != null)
-        {
-            StopCoroutine(knockbackCoroutine);
-        }
+        if (playerStats.IsDead())
+            return;
 
-        knockbackCoroutine = StartCoroutine(
-            KnockbackRoutine(direction, distance, duration)
-        );
+        if (knockbackCoroutine != null)
+            StopCoroutine(knockbackCoroutine);
+
+        knockbackCoroutine = StartCoroutine(KnockbackRoutine(direction, distance, duration));
     }
 
     private IEnumerator KnockbackRoutine(Vector3 direction,float distance,float duration)
@@ -157,7 +181,7 @@ public class PlayerMovement : MonoBehaviour
 
     public void Dash(Vector3 direction, float distance, float duration)
     {
-        if (IsDashing || IsKnockedBack)
+        if (playerStats.IsDead() || IsDashing || IsKnockedBack)
             return;
 
         if (dashRoutine != null)

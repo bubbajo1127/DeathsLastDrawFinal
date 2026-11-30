@@ -36,6 +36,8 @@ public class PlayerStats : Stats
 
     public event Action<float> OnDamageTaken;
 
+    public event Action OnDied;
+
     public event Action OnStatsChanged;
 
     // POWER UPGRADES
@@ -125,6 +127,8 @@ public class PlayerStats : Stats
         if (IsDead())
         {
             Debug.Log("Player died!");
+
+            OnDied?.Invoke();
         }
     }
 

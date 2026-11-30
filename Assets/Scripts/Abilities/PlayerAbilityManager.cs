@@ -48,6 +48,9 @@ public class PlayerAbilityManager : MonoBehaviour
 
     public void UseSlot(int slotIndex)
     {
+        if (inputManager.IsGameplayInputLocked)
+            return;
+
         if (slotIndex < 0 || slotIndex >= abilitySlots.Length)
             return;
 
