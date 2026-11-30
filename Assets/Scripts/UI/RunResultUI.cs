@@ -55,6 +55,7 @@ public class RunResultsUI : MonoBehaviour
         roomsCompletedText.text = runManager.RoomsCompleted.ToString();
         goldEarnedText.text = GoldManager.Instance.RunGoldEarned.ToString("N0");
 
+        returnToHubButton.interactable = true;
         resultsPanel.SetActive(true);
     }
 

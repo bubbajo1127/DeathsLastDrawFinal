@@ -7738,6 +7738,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 75d0121c1fd5a2a4ba46695b20986d60, type: 2}
   bossSetupPrefab: {fileID: 966824686864694055, guid: 474f3da745f1d8c40b1f32fa5a914db4, type: 3}
   bossSpawnPoint: {fileID: 1158853064}
+  hubSceneName: Hub_Scene
 --- !u!1 &1055952812
 GameObject:
   m_ObjectHideFlags: 0
@@ -10530,7 +10531,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1578577490}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1052811902}
+        m_TargetAssemblyTypeName: RunManager, Assembly-CSharp
+        m_MethodName: ReturnToHub
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1578577490
 MonoBehaviour:
   m_ObjectHideFlags: 0

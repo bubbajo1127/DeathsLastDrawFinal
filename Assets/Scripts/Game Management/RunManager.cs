@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class RunManager : MonoBehaviour
 {
@@ -20,6 +21,11 @@ public class RunManager : MonoBehaviour
     [Header("Boss Encounter")]
     [SerializeField] private GameObject bossSetupPrefab;
     [SerializeField] private Transform bossSpawnPoint;
+
+    [Header("Scene Management")]
+    [SerializeField] private string hubSceneName = "Hub";
+
+    private bool isReturningToHub;
 
     private GameObject activeBossSetup;
 
@@ -607,6 +613,25 @@ public class RunManager : MonoBehaviour
         Time.timeScale = 0f;
 
         OnRunDefeat?.Invoke();
+    }
+
+    public void ReturnToHub()
+    {
+        if (State != RunState.Victory && State != RunState.Defeat)
+            return;
+
+        if (isReturningToHub)
+            return;
+
+        if (!Application.CanStreamedLevelBeLoaded(hubSceneName))
+        {
+            Debug.LogError($"Cannot load hub scene: {hubSceneName}");
+            return;
+        }
+
+        isReturningToHub = true;
+
+        SceneManager.LoadScene(hubSceneName, LoadSceneMode.Single);
     }
 
     private void SetState(RunState newState)
