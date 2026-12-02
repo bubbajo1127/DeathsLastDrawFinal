@@ -28,7 +28,7 @@ public class GoldManager : MonoBehaviour
 
         DontDestroyOnLoad(gameObject);
 
-        TotalGold = startingGold;
+        TotalGold = SaveSystem.Initialize(startingGold);
         RunGoldEarned = 0;
     }
 
@@ -46,6 +46,8 @@ public class GoldManager : MonoBehaviour
 
         TotalGold += amount;
         RunGoldEarned += amount;
+
+        SaveSystem.SaveGold(TotalGold);
 
         NotifyGoldChanged();
 
@@ -81,6 +83,8 @@ public class GoldManager : MonoBehaviour
             return true;
 
         TotalGold -= amount;
+
+        SaveSystem.SaveGold(TotalGold);
 
         NotifyGoldChanged();
 

@@ -1,0 +1,148 @@
+using System;
+using System.IO;
+using UnityEngine;
+
+public static class SaveSystem
+{
+    private const int SaveVersion = 1;
+
+    private static SaveData currentData;
+
+    private static bool canSave;
+    private static bool primaryIsValid;
+
+    private static string SavePath => Path.Combine(Application.persistentDataPath, "save.json");
+    private static string BackupPath => SavePath + ".bak";
+    private static string TemporaryPath => SavePath + ".tmp";
+
+    // INITIALIZATION
+
+    public static int Initialize(int startingGold)
+    {
+        canSave = true;
+        primaryIsValid = false;
+
+        Debug.Log($"Save file location: {SavePath}");
+
+        if (TryReadSave(SavePath, out currentData))
+        {
+            primaryIsValid = true;
+
+            Debug.Log($"Save loaded. Total Gold: {currentData.totalGold}");
+
+            return currentData.totalGold;
+        }
+
+        if (TryReadSave(BackupPath, out currentData))
+        {
+            Debug.LogWarning("Primary save unavailable. Loaded backup save.");
+
+            Save();
+
+            return currentData.totalGold;
+        }
+
+        currentData = new SaveData
+        {
+            version = SaveVersion,
+            totalGold = Mathf.Max(0, startingGold)
+        };
+
+        if (File.Exists(SavePath) || File.Exists(BackupPath))
+        {
+            canSave = false;
+
+            Debug.LogError("Existing save files could not be loaded. Saving is disabled to protect existing data.");
+        }
+        else
+        {
+            Debug.Log("No existing save found. Creating new save.");
+
+            Save();
+        }
+
+        return currentData.totalGold;
+    }
+
+    // GOLD
+
+    public static void SaveGold(int totalGold)
+    {
+        if (currentData == null)
+        {
+            Debug.LogError("SaveSystem has not been initialized.");
+            return;
+        }
+
+        currentData.totalGold = Mathf.Max(0, totalGold);
+
+        Save();
+    }
+
+    // LOADING
+
+    private static bool TryReadSave(string path, out SaveData data)
+    {
+        data = null;
+
+        if (!File.Exists(path))
+            return false;
+
+        try
+        {
+            string json = File.ReadAllText(path);
+
+            SaveData loadedData = new SaveData();
+
+            JsonUtility.FromJsonOverwrite(json, loadedData);
+
+            if (loadedData.version != SaveVersion || loadedData.totalGold < 0)
+                throw new InvalidDataException("Invalid or unsupported save data.");
+
+            if (loadedData.unlockedRuneIds == null)
+                loadedData.unlockedRuneIds = new System.Collections.Generic.List<string>();
+
+            data = loadedData;
+
+            return true;
+        }
+        catch (Exception exception)
+        {
+            Debug.LogWarning($"Failed to load save: {path}\n{exception.Message}");
+
+            return false;
+        }
+    }
+
+    // SAVING
+
+    private static void Save()
+    {
+        if (!canSave || currentData == null)
+            return;
+
+        try
+        {
+            Directory.CreateDirectory(Application.persistentDataPath);
+
+            string json = JsonUtility.ToJson(currentData, true);
+
+            File.WriteAllText(TemporaryPath, json);
+
+            if (File.Exists(SavePath))
+            {
+                File.Replace(TemporaryPath, SavePath, primaryIsValid ? BackupPath : null);
+            }
+            else
+            {
+                File.Move(TemporaryPath, SavePath);
+            }
+
+            primaryIsValid = true;
+        }
+        catch (Exception exception)
+        {
+            Debug.LogError($"Failed to save game: {exception.Message}");
+        }
+    }
+}
