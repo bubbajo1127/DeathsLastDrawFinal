@@ -20,17 +20,30 @@ public class PlayerStats : Stats
     private float additionalAttackSpeed;
     private float additionalDamageReduction;
 
+    // PERMANENT SOUL BRAND MODIFIERS
+
+    private float soulBrandMaxHealth;
+    private float soulBrandAttackDamage;
+    private float soulBrandAttackSpeed;
+    private float soulBrandMovementSpeed;
+    private float soulBrandDamageReduction;
+    private float soulBrandRoomClearHealing;
+
     // EFFECTIVE BASE STATS
 
-    public override float MaxHealth => Mathf.Max(1f, base.MaxHealth + runModifiers.MaxHealthFlat);
-    public override float AttackDamage => Mathf.Max(0f, base.AttackDamage * (1f + runModifiers.AttackDamagePercent / 100f));
-    public override float MovementSpeed => Mathf.Max(0f, base.MovementSpeed * (1f + runModifiers.MovementSpeedPercent / 100f));
+    public override float MaxHealth => Mathf.Max(1f, base.MaxHealth + soulBrandMaxHealth + runModifiers.MaxHealthFlat);
+
+    public override float AttackDamage => Mathf.Max(0f, (base.AttackDamage + soulBrandAttackDamage) * (1f + runModifiers.AttackDamagePercent / 100f));
+
+    public override float MovementSpeed => Mathf.Max(0f, base.MovementSpeed * (1f + (soulBrandMovementSpeed + runModifiers.MovementSpeedPercent) / 100f));
 
     // EFFECTIVE PLAYER STATS
 
     public float AttackRange => Mathf.Max(0f, attackRange + additionalAttackRange + runModifiers.AttackRangeFlat);
-    public float AttackSpeed => Mathf.Max(0.01f, attackSpeed * (1f + runModifiers.AttackSpeedPercent / 100f) + additionalAttackSpeed);
-    public float DamageReduction => Mathf.Clamp(damageReduction + additionalDamageReduction + runModifiers.DamageReductionPercent / 100f, 0f, MaxDamageReduction);
+
+    public float AttackSpeed => Mathf.Max(0.01f, attackSpeed * (1f + (soulBrandAttackSpeed + runModifiers.AttackSpeedPercent) / 100f) + additionalAttackSpeed);
+
+    public float DamageReduction => Mathf.Clamp(damageReduction + additionalDamageReduction + (soulBrandDamageReduction + runModifiers.DamageReductionPercent) / 100f, 0f, MaxDamageReduction);
 
     public float Mana => mana;
 
@@ -39,6 +52,76 @@ public class PlayerStats : Stats
     public event Action OnDied;
 
     public event Action OnStatsChanged;
+
+
+    // SOUL BRANDS
+
+    public void ApplySoulBrands(IEnumerable<SoulBrandData> brands)
+    {
+        float previousMaxHealth = MaxHealth;
+
+        soulBrandMaxHealth = 0f;
+        soulBrandAttackDamage = 0f;
+        soulBrandAttackSpeed = 0f;
+        soulBrandMovementSpeed = 0f;
+        soulBrandDamageReduction = 0f;
+        soulBrandRoomClearHealing = 0f;
+
+        HashSet<string> appliedBrands = new HashSet<string>();
+
+        if (brands != null)
+        {
+            foreach (SoulBrandData brand in brands)
+            {
+                if (brand == null || !SaveSystem.IsSoulBrandUnlocked(brand.BrandId))
+                    continue;
+
+                if (!appliedBrands.Add(brand.BrandId))
+                    continue;
+
+                switch (brand.Effect)
+                {
+                    case SoulBrandEffect.MaxHealth:
+                        soulBrandMaxHealth += brand.EffectAmount;
+                        break;
+
+                    case SoulBrandEffect.AttackDamage:
+                        soulBrandAttackDamage += brand.EffectAmount;
+                        break;
+
+                    case SoulBrandEffect.AttackSpeed:
+                        soulBrandAttackSpeed += brand.EffectAmount;
+                        break;
+
+                    case SoulBrandEffect.MovementSpeed:
+                        soulBrandMovementSpeed += brand.EffectAmount;
+                        break;
+
+                    case SoulBrandEffect.DamageReduction:
+                        soulBrandDamageReduction += brand.EffectAmount;
+                        break;
+
+                    case SoulBrandEffect.RoomClearHealing:
+                        soulBrandRoomClearHealing += brand.EffectAmount;
+                        break;
+                }
+            }
+        }
+
+        AdjustHealthForMaxHealthChange(previousMaxHealth);
+
+        OnStatsChanged?.Invoke();
+    }
+
+    public void HealAfterRoomClear()
+    {
+        if (soulBrandRoomClearHealing <= 0f || IsDead())
+            return;
+
+        float healAmount = MaxHealth * soulBrandRoomClearHealing / 100f;
+
+        Heal(healAmount);
+    }
 
     // POWER UPGRADES
 

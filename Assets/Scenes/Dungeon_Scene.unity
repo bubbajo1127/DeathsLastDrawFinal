@@ -7739,6 +7739,7 @@ MonoBehaviour:
   bossSetupPrefab: {fileID: 966824686864694055, guid: 474f3da745f1d8c40b1f32fa5a914db4, type: 3}
   bossSpawnPoint: {fileID: 1158853064}
   hubSceneName: Hub_Scene
+  soulBrandCatalog: {fileID: 11400000, guid: cb8352a57f1da854e91c8283e81bca59, type: 2}
 --- !u!1 &1055952812
 GameObject:
   m_ObjectHideFlags: 0

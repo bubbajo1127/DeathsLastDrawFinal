@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 
@@ -79,6 +80,47 @@ public static class SaveSystem
         Save();
     }
 
+    // SOUL BRANDS
+
+    public static bool IsSoulBrandUnlocked(string brandId)
+    {
+        if (currentData == null || string.IsNullOrWhiteSpace(brandId))
+            return false;
+
+        return currentData.unlockedRuneIds.Contains(brandId);
+    }
+
+    public static bool TryPurchaseSoulBrand(string brandId, int cost)
+    {
+        if (currentData == null || !canSave)
+            return false;
+
+        if (string.IsNullOrWhiteSpace(brandId) || cost <= 0)
+            return false;
+
+        if (IsSoulBrandUnlocked(brandId))
+            return false;
+
+        if (currentData.totalGold < cost)
+            return false;
+
+        SaveData updatedData = new SaveData
+        {
+            version = currentData.version,
+            totalGold = currentData.totalGold - cost,
+            unlockedRuneIds = new List<string>(currentData.unlockedRuneIds)
+        };
+
+        updatedData.unlockedRuneIds.Add(brandId);
+
+        if (!Save(updatedData))
+            return false;
+
+        currentData = updatedData;
+
+        return true;
+    }
+
     // LOADING
 
     private static bool TryReadSave(string path, out SaveData data)
@@ -118,14 +160,19 @@ public static class SaveSystem
 
     private static void Save()
     {
-        if (!canSave || currentData == null)
-            return;
+        Save(currentData);
+    }
+
+    private static bool Save(SaveData data)
+    {
+        if (!canSave || data == null)
+            return false;
 
         try
         {
             Directory.CreateDirectory(Application.persistentDataPath);
 
-            string json = JsonUtility.ToJson(currentData, true);
+            string json = JsonUtility.ToJson(data, true);
 
             File.WriteAllText(TemporaryPath, json);
 
@@ -139,10 +186,14 @@ public static class SaveSystem
             }
 
             primaryIsValid = true;
+
+            return true;
         }
         catch (Exception exception)
         {
             Debug.LogError($"Failed to save game: {exception.Message}");
+
+            return false;
         }
     }
 }

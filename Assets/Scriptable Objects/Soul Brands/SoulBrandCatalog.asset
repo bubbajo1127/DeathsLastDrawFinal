@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d1712c8eac8b6c4684ed46c95b74145, type: 3}
+  m_Name: SoulBrandCatalog
+  m_EditorClassIdentifier: Assembly-CSharp::SoulBrandCatalog
+  brands:
+  - {fileID: 11400000, guid: 49be321340ad30e47a7f46978ac47c1e, type: 2}
+  - {fileID: 11400000, guid: 562fa366ade792d45b967a40ae45abed, type: 2}
+  - {fileID: 11400000, guid: 7210889bed164d142be56cbb095907f1, type: 2}
+  - {fileID: 11400000, guid: 7547fc7beef2e27449f77bf13f4a3916, type: 2}
+  - {fileID: 11400000, guid: c3caf055f0cb27948a89b4c0efb72db4, type: 2}
+  - {fileID: 11400000, guid: deff25156af210d4b8c55105cf52494f, type: 2}

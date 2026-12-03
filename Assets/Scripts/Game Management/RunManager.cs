@@ -25,6 +25,9 @@ public class RunManager : MonoBehaviour
     [Header("Scene Management")]
     [SerializeField] private string hubSceneName = "Hub";
 
+    [Header("Permanent Progression")]
+    [SerializeField] private SoulBrandCatalog soulBrandCatalog;
+
     private bool isReturningToHub;
 
     private GameObject activeBossSetup;
@@ -114,6 +117,8 @@ public class RunManager : MonoBehaviour
 
         selectedPowerUpgrades.Clear();
         playerStats.ResetRunUpgrades();
+
+        playerStats.ApplySoulBrands(soulBrandCatalog != null ? soulBrandCatalog.Brands : null);
 
         BasicAttackModifiers attackModifiers = playerStats.GetComponent<BasicAttackModifiers>();
         if (attackModifiers != null)
@@ -300,6 +305,8 @@ public class RunManager : MonoBehaviour
         SetState(RunState.SelectingRoomReward);
 
         AwardCurrentRoomGold();
+
+        playerStats.HealAfterRoomClear();
 
         OnRoomCleared?.Invoke();
 
@@ -583,6 +590,8 @@ public class RunManager : MonoBehaviour
         SetState(RunState.Victory);
 
         AwardCurrentRoomGold();
+
+        playerStats.HealAfterRoomClear();
 
         CancelPendingAbilityCasts();
 

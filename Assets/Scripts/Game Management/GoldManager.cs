@@ -93,6 +93,29 @@ public class GoldManager : MonoBehaviour
         return true;
     }
 
+    public bool TryPurchaseSoulBrand(SoulBrandData brand)
+    {
+        if (brand == null || brand.GoldCost <= 0)
+            return false;
+
+        if (!CanAfford(brand.GoldCost))
+            return false;
+
+        if (SaveSystem.IsSoulBrandUnlocked(brand.BrandId))
+            return false;
+
+        if (!SaveSystem.TryPurchaseSoulBrand(brand.BrandId, brand.GoldCost))
+            return false;
+
+        TotalGold -= brand.GoldCost;
+
+        NotifyGoldChanged();
+
+        Debug.Log($"Purchased {brand.BrandName} for {brand.GoldCost} gold. Remaining: {TotalGold}");
+
+        return true;
+    }
+
     private void NotifyGoldChanged()
     {
         OnGoldChanged?.Invoke(TotalGold, RunGoldEarned);
