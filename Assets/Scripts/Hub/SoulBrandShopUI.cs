@@ -26,6 +26,8 @@ public class SoulBrandShopUI : MonoBehaviour
     private bool previousInputLock;
     private bool isOpen;
 
+    public bool IsOpen => isOpen;
+
     private void Awake()
     {
         shopPanel.SetActive(false);
