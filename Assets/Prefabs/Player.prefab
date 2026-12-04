@@ -181,7 +181,7 @@ CapsuleCollider:
   m_Radius: 0.31
   m_Height: 2
   m_Direction: 1
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Center: {x: 0, y: 0.92, z: 0}
 --- !u!114 &6032663267155892902
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -235,6 +235,7 @@ MonoBehaviour:
   navMeshAgent: {fileID: 4185825452602719756}
   playerStats: {fileID: 8392618237741474725}
   animationDampTime: 0.1
+  idleStateName: Base Layer.Locomotion
   referenceAttackSpeed: 1.5
   referenceMovementSpeed: 5
   movementAnimationScaling: 0.5
@@ -254,6 +255,7 @@ MonoBehaviour:
   playerMovement: {fileID: 6032663267155892902}
   playerCombat: {fileID: 7762906449733731369}
   doorInteraction: {fileID: 633044940958827206}
+  playerAnimator: {fileID: 0}
 --- !u!114 &8392618237741474725
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -273,7 +275,6 @@ MonoBehaviour:
   attackSpeed: 1
   damageReduction: 0.51
   mana: 100
-  coins: 0
 --- !u!114 &633044940958827206
 MonoBehaviour:
   m_ObjectHideFlags: 0
