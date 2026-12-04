@@ -15,6 +15,11 @@ public class RoomEnemySpawner : MonoBehaviour
     [Header("Doors")]
     [SerializeField] private RoomDoor[] doors;
 
+    [Header("Spawn VFX")]
+    [SerializeField] private GameObject enemySpawnVFXPrefab;
+    [SerializeField] private float enemySpawnVFXLifetime = 2f;
+    [SerializeField] private Vector3 enemySpawnVFXOffset = Vector3.zero;
+
     private readonly List<EnemyStats> activeEnemies = new List<EnemyStats>();
 
     private RunManager runManager;
@@ -49,16 +54,19 @@ public class RoomEnemySpawner : MonoBehaviour
 
     private IEnumerator WaveRoutine()
     {
-        yield return new WaitForSeconds(initialSpawnDelay);
-
         for (int i = 0; i < waves.Length; i++)
         {
             if (!IsCurrentRoomActive())
                 yield break;
 
-            CurrentWave = i + 1;
+            float spawnDelay = i == 0 ? initialSpawnDelay : betweenWaveDelay;
 
-            SpawnWave(waves[i]);
+            yield return SpawnWave(waves[i], spawnDelay);
+
+            if (!IsCurrentRoomActive())
+                yield break;
+
+            CurrentWave = i + 1;
 
             Debug.Log($"Wave {CurrentWave}/{TotalWaves} started with {activeEnemies.Count} enemies.");
 
@@ -71,20 +79,22 @@ public class RoomEnemySpawner : MonoBehaviour
             }
 
             Debug.Log($"Wave {CurrentWave}/{TotalWaves} cleared.");
-
-            if (i < waves.Length - 1)
-                yield return new WaitForSeconds(betweenWaveDelay);
         }
 
         if (IsCurrentRoomActive())
             CompleteRoom();
     }
 
-    private void SpawnWave(EnemyWaveData wave)
+    private IEnumerator SpawnWave(EnemyWaveData wave, float spawnDelay)
     {
         activeEnemies.Clear();
 
         List<Transform> availableSpawnPoints = new List<Transform>(spawnPoints);
+
+        List<(EnemyManager prefab, Vector3 position, Quaternion rotation)> pendingEnemies =
+            new List<(EnemyManager, Vector3, Quaternion)>();
+
+        // SELECT SPAWN POINTS AND PLAY VFX
 
         foreach (EnemySpawnEntry entry in wave.Enemies)
         {
@@ -95,13 +105,48 @@ public class RoomEnemySpawner : MonoBehaviour
                 Transform spawnPoint = availableSpawnPoints[index];
                 availableSpawnPoints.RemoveAt(index);
 
-                EnemyManager enemy = Instantiate(entry.EnemyPrefab, spawnPoint.position, spawnPoint.rotation, transform);
+                pendingEnemies.Add((entry.EnemyPrefab, spawnPoint.position, spawnPoint.rotation));
 
-                EnemyStats stats = enemy.GetComponent<EnemyStats>();
-
-                activeEnemies.Add(stats);
+                PlayEnemySpawnVFX(spawnPoint.position);
             }
         }
+
+        // WAIT BEFORE SPAWNING
+
+        yield return new WaitForSeconds(spawnDelay);
+
+        if (!IsCurrentRoomActive())
+            yield break;
+
+        // SPAWN ENEMIES
+
+        foreach (var pending in pendingEnemies)
+        {
+            EnemyManager enemy = Instantiate(
+                pending.prefab,
+                pending.position,
+                pending.rotation,
+                transform
+            );
+
+            EnemyStats stats = enemy.GetComponent<EnemyStats>();
+
+            activeEnemies.Add(stats);
+        }
+    }
+
+    private void PlayEnemySpawnVFX(Vector3 position)
+    {
+        if (enemySpawnVFXPrefab == null)
+            return;
+
+        GameObject effect = Instantiate(
+            enemySpawnVFXPrefab,
+            position + enemySpawnVFXOffset,
+            enemySpawnVFXPrefab.transform.rotation
+        );
+
+        Destroy(effect, enemySpawnVFXLifetime);
     }
 
     private bool HasLivingEnemies()

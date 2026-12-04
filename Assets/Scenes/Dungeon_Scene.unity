@@ -2996,13 +2996,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RoomEnemySpawner
   waves:
   - {fileID: 11400000, guid: a46d9cd055875864d8cdf0b4c3f338a3, type: 2}
-  initialSpawnDelay: 2
-  betweenWaveDelay: 1
+  initialSpawnDelay: 1.5
+  betweenWaveDelay: 1.5
   spawnPoints:
   - {fileID: 619853767}
   - {fileID: 34635018}
   doors:
   - {fileID: 957960664}
+  enemySpawnVFXPrefab: {fileID: 1269619656826376, guid: 5c734c7bc14483a4d9b880211468f63d, type: 3}
+  enemySpawnVFXLifetime: 2
+  enemySpawnVFXOffset: {x: 0, y: 0, z: 0}
 --- !u!1 &354802369
 GameObject:
   m_ObjectHideFlags: 0
@@ -3941,8 +3944,8 @@ MonoBehaviour:
   waves:
   - {fileID: 11400000, guid: f5b21453f483c894d819259e2ff5a1c8, type: 2}
   - {fileID: 11400000, guid: f5b21453f483c894d819259e2ff5a1c8, type: 2}
-  initialSpawnDelay: 2
-  betweenWaveDelay: 2
+  initialSpawnDelay: 1.5
+  betweenWaveDelay: 1.5
   spawnPoints:
   - {fileID: 166143128}
   - {fileID: 1496005373}
@@ -3951,6 +3954,9 @@ MonoBehaviour:
   - {fileID: 213499468}
   doors:
   - {fileID: 957960664}
+  enemySpawnVFXPrefab: {fileID: 1269619656826376, guid: 5c734c7bc14483a4d9b880211468f63d, type: 3}
+  enemySpawnVFXLifetime: 2.5
+  enemySpawnVFXOffset: {x: 0, y: 0, z: 0}
 --- !u!1 &433651714
 GameObject:
   m_ObjectHideFlags: 0
@@ -9680,8 +9686,8 @@ MonoBehaviour:
   waves:
   - {fileID: 11400000, guid: ce2b21aaefb005248833b9478ac1c85f, type: 2}
   - {fileID: 11400000, guid: ce2b21aaefb005248833b9478ac1c85f, type: 2}
-  initialSpawnDelay: 2
-  betweenWaveDelay: 1
+  initialSpawnDelay: 1.5
+  betweenWaveDelay: 1.5
   spawnPoints:
   - {fileID: 175237627}
   - {fileID: 981643682}
@@ -9689,6 +9695,9 @@ MonoBehaviour:
   - {fileID: 1607523419}
   doors:
   - {fileID: 957960664}
+  enemySpawnVFXPrefab: {fileID: 1269619656826376, guid: 5c734c7bc14483a4d9b880211468f63d, type: 3}
+  enemySpawnVFXLifetime: 2
+  enemySpawnVFXOffset: {x: 0, y: 0, z: 0}
 --- !u!1001 &1523034742
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9784,8 +9793,8 @@ MonoBehaviour:
   waves:
   - {fileID: 11400000, guid: ddbc2befac7018848ba9d47cabed0e60, type: 2}
   - {fileID: 11400000, guid: ddbc2befac7018848ba9d47cabed0e60, type: 2}
-  initialSpawnDelay: 2
-  betweenWaveDelay: 1
+  initialSpawnDelay: 1.5
+  betweenWaveDelay: 1.5
   spawnPoints:
   - {fileID: 2117130899}
   - {fileID: 1953966183}
@@ -9794,6 +9803,9 @@ MonoBehaviour:
   - {fileID: 2041981922}
   doors:
   - {fileID: 957960664}
+  enemySpawnVFXPrefab: {fileID: 1269619656826376, guid: 5c734c7bc14483a4d9b880211468f63d, type: 3}
+  enemySpawnVFXLifetime: 2
+  enemySpawnVFXOffset: {x: 0, y: 0, z: 0}
 --- !u!1 &1538121560
 GameObject:
   m_ObjectHideFlags: 0
@@ -11283,8 +11295,8 @@ MonoBehaviour:
   waves:
   - {fileID: 11400000, guid: 26f21d792968a89478554ecb43358ab1, type: 2}
   - {fileID: 11400000, guid: 26f21d792968a89478554ecb43358ab1, type: 2}
-  initialSpawnDelay: 2
-  betweenWaveDelay: 1
+  initialSpawnDelay: 1.5
+  betweenWaveDelay: 1.5
   spawnPoints:
   - {fileID: 39194540}
   - {fileID: 1296186735}
@@ -11292,6 +11304,9 @@ MonoBehaviour:
   - {fileID: 1284241506}
   doors:
   - {fileID: 957960664}
+  enemySpawnVFXPrefab: {fileID: 1269619656826376, guid: 5c734c7bc14483a4d9b880211468f63d, type: 3}
+  enemySpawnVFXLifetime: 2
+  enemySpawnVFXOffset: {x: 0, y: 0, z: 0}
 --- !u!1 &1947406981
 GameObject:
   m_ObjectHideFlags: 0
