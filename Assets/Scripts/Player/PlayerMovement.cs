@@ -15,6 +15,11 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float stoppingDistance = 0.1f;
     [SerializeField] private float interactionStoppingBuffer = 0.25f;
 
+    [Header("Movement VFX")]
+    [SerializeField] private GameObject groundClickVFXPrefab;
+    [SerializeField] private float groundClickVFXLifetime = 1f;
+    [SerializeField] private float groundClickVFXHeight = 0.05f;
+
     private Coroutine dashRoutine;
     public bool IsDashing { get; private set; }
 
@@ -61,17 +66,38 @@ public class PlayerMovement : MonoBehaviour
 
     public void MoveToPosition(Vector3 destination)
     {
+        MoveToPosition(destination, false);
+    }
+
+    public void MoveToPosition(Vector3 destination, bool playClickVFX)
+    {
         if (playerStats.IsDead() || IsDashing || IsKnockedBack)
             return;
 
         if (!navMeshAgent.enabled || !navMeshAgent.isOnNavMesh)
             return;
 
-        if (NavMesh.SamplePosition(destination, out NavMeshHit navHit, 2f, NavMesh.AllAreas))
+        if (!NavMesh.SamplePosition(destination, out NavMeshHit navHit, 2f, NavMesh.AllAreas))
+            return;
+
+        navMeshAgent.stoppingDistance = stoppingDistance;
+
+        if (!playClickVFX)
         {
-            navMeshAgent.stoppingDistance = stoppingDistance;
             navMeshAgent.SetDestination(navHit.position);
+            return;
         }
+
+        NavMeshPath path = new NavMeshPath();
+
+        if (!navMeshAgent.CalculatePath(navHit.position, path))
+            return;
+
+        if (path.status != NavMeshPathStatus.PathComplete)
+            return;
+
+        if (navMeshAgent.SetPath(path))
+            PlayGroundClickVFX(navHit.position);
     }
 
     public void MoveToTarget(Transform target, float distance)
@@ -221,5 +247,21 @@ public class PlayerMovement : MonoBehaviour
 
         IsDashing = false;
         dashRoutine = null;
+    }
+
+    private void PlayGroundClickVFX(Vector3 position)
+    {
+        if (groundClickVFXPrefab == null)
+            return;
+
+        position += Vector3.up * groundClickVFXHeight;
+
+        GameObject effect = Instantiate(
+            groundClickVFXPrefab,
+            position,
+            groundClickVFXPrefab.transform.rotation
+        );
+
+        Destroy(effect, groundClickVFXLifetime);
     }
 }

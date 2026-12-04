@@ -40,8 +40,7 @@ public class PlayerController : MonoBehaviour
         // Enemy
         // -------------------------
 
-        EnemyManager enemy =
-            inputManager.MouseHit.collider.GetComponentInParent<EnemyManager>();
+        EnemyManager enemy = inputManager.MouseHit.collider.GetComponentInParent<EnemyManager>();
 
         if (enemy != null)
         {
@@ -52,12 +51,8 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
-        // -------------------------
         // Door
-        // -------------------------
-
-        RoomDoor door =
-            inputManager.MouseHit.collider.GetComponentInParent<RoomDoor>();
+        RoomDoor door = inputManager.MouseHit.collider.GetComponentInParent<RoomDoor>();
 
         if (door != null)
         {
@@ -68,15 +63,10 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
-        // -------------------------
         // Ground
-        // -------------------------
-
         playerCombat.CancelAttack();
         doorInteraction.CancelDoorInteraction();
 
-        playerMovement.MoveToPosition(
-            inputManager.MouseWorldPosition
-        );
+        playerMovement.MoveToPosition(inputManager.MouseWorldPosition, true);
     }
 }

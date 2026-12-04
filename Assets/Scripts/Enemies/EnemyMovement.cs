@@ -10,6 +10,8 @@ public class EnemyMovement : MonoBehaviour
     [Header("Rotation")]
     [SerializeField] private float attackRotationSpeed = 720f;
 
+    [SerializeField] private float attackStoppingBuffer = 0.25f;
+
     private NavMeshAgent navMeshAgent;
     private Coroutine knockbackRoutine;
 
@@ -34,7 +36,7 @@ public class EnemyMovement : MonoBehaviour
 
         navMeshAgent.updateRotation = true;
         navMeshAgent.speed = enemyStats.MovementSpeed;
-        navMeshAgent.stoppingDistance = enemyStats.AttackRange * 0.8f;
+        navMeshAgent.stoppingDistance = Mathf.Max(0f, enemyStats.AttackRange - attackStoppingBuffer);
         navMeshAgent.SetDestination(target.position);
     }
 

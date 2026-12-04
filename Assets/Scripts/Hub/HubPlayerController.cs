@@ -54,7 +54,7 @@ public class HubPlayerController : MonoBehaviour
 
         CancelInteraction();
 
-        playerMovement.MoveToPosition(inputManager.MouseWorldPosition);
+        playerMovement.MoveToPosition(inputManager.MouseWorldPosition, true);
     }
 
     // INTERACTION
