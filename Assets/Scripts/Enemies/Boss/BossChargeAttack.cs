@@ -120,7 +120,7 @@ public class BossChargeAttack : BossAttack
 
         Collider[] hits = Physics.OverlapSphere(hitPoint.position, hitRadius, playerLayer);
 
-        AudioManager.Play(SFX.SwingImpact);
+        AudioManager.Play(SFX.SwingImpact, 0.3f);
 
         foreach (Collider hit in hits)
         {
