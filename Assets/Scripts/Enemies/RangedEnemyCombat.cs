@@ -38,6 +38,8 @@ public class RangedEnemyCombat : EnemyCombat
             Quaternion.LookRotation(direction)
         );
 
+        AudioManager.Play(SFX.RangedEnemySpell);
+
         projectile.Initialize(direction, enemyStats.AttackDamage);
     }
 

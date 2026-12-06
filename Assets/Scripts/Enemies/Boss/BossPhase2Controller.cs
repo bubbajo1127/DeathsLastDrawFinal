@@ -40,6 +40,8 @@ public class BossPhaseTwoController : MonoBehaviour
 
         PlayBossTransitionVFX();
 
+        AudioManager.Play(SFX.BossSecondPhase);
+
         yield return new WaitForSeconds(phaseData.TransitionDuration);
 
         PlayTurretSpawnVFX();

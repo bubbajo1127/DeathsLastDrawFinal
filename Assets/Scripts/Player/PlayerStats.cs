@@ -205,7 +205,11 @@ public class PlayerStats : Stats
         float actualDamage = previousHealth - CurrentHealth;
 
         if (actualDamage > 0f)
+        {
+            AudioManager.Play(SFX.PlayerDamage);
             OnDamageTaken?.Invoke(actualDamage);
+        }
+            
 
         if (IsDead())
         {

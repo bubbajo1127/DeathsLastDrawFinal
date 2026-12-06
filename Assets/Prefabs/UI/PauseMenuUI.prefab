@@ -327,6 +327,7 @@ GameObject:
   - component: {fileID: 5942969373805836514}
   - component: {fileID: 1453540702616269911}
   - component: {fileID: 4700760015227644793}
+  - component: {fileID: 1813719079871839961}
   m_Layer: 5
   m_Name: Settings Button
   m_TagString: Untagged
@@ -448,6 +449,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &1813719079871839961
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3306752283171423835}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56477b4cb87eaba4e8b9c4203422055f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIButtonSFX
 --- !u!1 &3820377631511426578
 GameObject:
   m_ObjectHideFlags: 0
@@ -535,6 +548,7 @@ GameObject:
   - component: {fileID: 8300942470040569269}
   - component: {fileID: 2475347250086830585}
   - component: {fileID: 7243184172992041449}
+  - component: {fileID: 2713058039561231498}
   m_Layer: 5
   m_Name: Main Menu Button
   m_TagString: Untagged
@@ -656,6 +670,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &2713058039561231498
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3965270348281642663}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56477b4cb87eaba4e8b9c4203422055f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIButtonSFX
 --- !u!1 &4482363570688753424
 GameObject:
   m_ObjectHideFlags: 0
@@ -883,6 +909,7 @@ GameObject:
   - component: {fileID: 337632884189353646}
   - component: {fileID: 8713117618226652224}
   - component: {fileID: 3518809985343606299}
+  - component: {fileID: 6238048486701216408}
   m_Layer: 5
   m_Name: Resume Button
   m_TagString: Untagged
@@ -1004,6 +1031,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &6238048486701216408
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5498050051564132386}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56477b4cb87eaba4e8b9c4203422055f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIButtonSFX
 --- !u!1 &6556258845656650564
 GameObject:
   m_ObjectHideFlags: 0

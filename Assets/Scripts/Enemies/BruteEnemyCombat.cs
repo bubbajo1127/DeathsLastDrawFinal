@@ -88,7 +88,9 @@ public class BruteEnemyCombat : EnemyCombat
         float maximumChargeTime = (chargeDistance / chargeSpeed) + 1f;
 
         // CHARGE
-        while(Vector3.Distance(startPosition,transform.position) < chargeDistance && safetyTimer < maximumChargeTime)
+        AudioManager.Play(SFX.EnemyCharge);
+
+        while (Vector3.Distance(startPosition,transform.position) < chargeDistance && safetyTimer < maximumChargeTime)
         {
             enemyMovement.MoveInDirection(chargeDirection,chargeSpeed);
 

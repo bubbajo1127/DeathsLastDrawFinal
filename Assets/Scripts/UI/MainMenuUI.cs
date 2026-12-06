@@ -35,4 +35,16 @@ public class MainMenuUI : MonoBehaviour
 
         Application.Quit();
     }
+
+    public void ResetSave()
+    {
+        bool success = GoldManager.Instance != null
+            ? GoldManager.Instance.TryResetProgression()
+            : SaveSystem.TryResetSave();
+
+        if (success)
+            Debug.Log("Save successfully reset.");
+        else
+            Debug.LogError("Failed to reset save.");
+    }
 }

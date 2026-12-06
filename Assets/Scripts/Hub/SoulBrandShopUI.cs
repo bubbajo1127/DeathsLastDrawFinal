@@ -138,10 +138,13 @@ public class SoulBrandShopUI : MonoBehaviour
         if (goldManager.TryPurchaseSoulBrand(brand))
         {
             SetStatus($"{brand.BrandName} unlocked!");
+            AudioManager.Play(SFX.Upgrade);
         }
         else
         {
             SetStatus("Unable to purchase Soul Brand.");
+
+            AudioManager.Play(SFX.UIError);
 
             RefreshShop();
         }

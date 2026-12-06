@@ -89,6 +89,8 @@ public class PlayerBlastAbility : PlayerAbility
 
         blastPending = false;
 
+        AudioManager.Play(SFX.Blast);
+
         PerformBlast(pendingDirection);
     }
 

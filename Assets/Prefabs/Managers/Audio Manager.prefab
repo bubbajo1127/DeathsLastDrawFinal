@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &3810670390536419056
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6730572642548945764}
+  - component: {fileID: 2563855652367836565}
+  m_Layer: 0
+  m_Name: Audio Manager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6730572642548945764
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3810670390536419056}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -12.33403, y: 0.85, z: -6.7564}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2563855652367836565
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3810670390536419056}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d8e50943bc95ce43aaef63a62130bcc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioManager
+  arrowShot: {fileID: 8300000, guid: ef7ed8c839a12984bbd3739f45be9a75, type: 3}
+  arrowHit: {fileID: 8300000, guid: 25adc992471ad074b88c84cb1fe7b63b, type: 3}
+  playerDamage: {fileID: 8300000, guid: ce9ac38b96d9fc24bb99056700265b1e, type: 3}
+  footstep: {fileID: 8300000, guid: da97d550df1dd4444b66d35d6a3ba37b, type: 3}
+  dash: {fileID: 8300000, guid: fff0dc26ebbcfef4f9f63d4fc09f677d, type: 3}
+  blast: {fileID: 8300000, guid: e728438aae204d94bbc8c22d003852e0, type: 3}
+  spiritBallThrow: {fileID: 8300000, guid: 55c28241893f06948ac48e70cf2aa79f, type: 3}
+  chargedShot: {fileID: 8300000, guid: 4c8ea6674d9e94d4cb1e7aeb233a1d16, type: 3}
+  spiritBallExplosion: {fileID: 8300000, guid: 1745dca2052ace445a15e51fac96b780, type: 3}
+  bossSecondPhase: {fileID: 8300000, guid: 58898c8baba91904db12563c9a6bee1c, type: 3}
+  enemyDeath: {fileID: 8300000, guid: 4e0ea11e2e8c5184d9e363e22d084124, type: 3}
+  enemySpawn: {fileID: 8300000, guid: 6031aaa4cd7bbb9489ae984ae1943340, type: 3}
+  meleeSwing: {fileID: 8300000, guid: 4e0ea11e2e8c5184d9e363e22d084124, type: 3}
+  swingImpact: {fileID: 8300000, guid: ffc191fac780a7d4d8d14e1fd3be6a94, type: 3}
+  rangedEnemySpell: {fileID: 8300000, guid: a98253e37dd227f43bb207e7c02ab43d, type: 3}
+  enemyCharge: {fileID: 8300000, guid: 645e06502f7857a478373b2ad3791b6a, type: 3}
+  uiButtonClick: {fileID: 8300000, guid: 8c55ea5548e856044a600fc03a0dc265, type: 3}
+  uiError: {fileID: 8300000, guid: 2609f153738d6394db500c2882fc9fe8, type: 3}
+  upgrade: {fileID: 8300000, guid: c7dc94ce981624f42b67ab16ecc493cc, type: 3}
+  coinCollect: {fileID: 8300000, guid: b08ed8a2d4ef5e94aa8a219615af2879, type: 3}
+  doorUnlock: {fileID: 8300000, guid: 7a6b50a37973aef4582737322477adae, type: 3}
+  lose: {fileID: 8300000, guid: 594706964de9d15478c86a383b8b2eea, type: 3}
+  menuMusic: {fileID: 8300000, guid: 1dfe029b324a79543ac3c7f8d91bca7b, type: 3}
+  dungeonMusic: {fileID: 8300000, guid: d4574d65a4f31f54e997ecccc7ffb44f, type: 3}
+  bossMusic: {fileID: 8300000, guid: c091f82a317088547b1e89353eb32e51, type: 3}
+  dungeonAmbience: {fileID: 8300000, guid: b043ba65d4edc3c439d1d83325f71418, type: 3}
+  sfxVolume: 0.636
+  musicVolume: 0.35
+  ambienceVolume: 0.097

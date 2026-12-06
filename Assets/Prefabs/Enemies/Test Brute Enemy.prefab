@@ -273,7 +273,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyStats
   maxHealth: 100
-  attackDamage: 10
+  attackDamage: 40
   movementSpeed: 3
   attackRange: 4
   attackSpeed: 1
@@ -292,6 +292,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMovement
   enemyStats: {fileID: 5604257299700442739}
   attackRotationSpeed: 720
+  attackStoppingBuffer: 0.25
 --- !u!114 &1284859573964008398
 MonoBehaviour:
   m_ObjectHideFlags: 0

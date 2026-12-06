@@ -196,4 +196,46 @@ public static class SaveSystem
             return false;
         }
     }
+
+    public static bool TryResetSave()
+    {
+        SaveData freshData = new SaveData
+        {
+            version = SaveVersion,
+            totalGold = 0,
+            unlockedRuneIds = new List<string>()
+        };
+
+        try
+        {
+            Directory.CreateDirectory(Application.persistentDataPath);
+
+            string json = JsonUtility.ToJson(freshData, true);
+
+            File.WriteAllText(TemporaryPath, json);
+
+            // Remove the old backup so progression cannot be restored.
+            File.Delete(BackupPath);
+
+            // Replace the existing save without backing it up.
+            if (File.Exists(SavePath))
+                File.Replace(TemporaryPath, SavePath, null);
+            else
+                File.Move(TemporaryPath, SavePath);
+
+            currentData = freshData;
+            canSave = true;
+            primaryIsValid = true;
+
+            Debug.Log("Save file successfully reset.");
+
+            return true;
+        }
+        catch (Exception exception)
+        {
+            Debug.LogError($"Failed to reset save file: {exception.Message}");
+
+            return false;
+        }
+    }
 }

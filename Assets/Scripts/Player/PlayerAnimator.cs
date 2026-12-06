@@ -120,4 +120,10 @@ public class PlayerAnimator : MonoBehaviour
     {
         animator.SetTrigger(SpiritHash);
     }
+
+    public void PlayFootstep()
+    {
+        if (Time.timeScale > 0f && navMeshAgent.velocity.sqrMagnitude > 0.01f)
+            AudioManager.Play(SFX.Footstep, 0.35f);
+    }
 }

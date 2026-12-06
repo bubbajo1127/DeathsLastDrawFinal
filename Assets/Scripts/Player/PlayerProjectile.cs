@@ -49,7 +49,7 @@ public class PlayerProjectile : MonoBehaviour
         {
             target.TakeDamage(damage);
         }
-
+        AudioManager.Play(SFX.ArrowHit);
         Destroy(gameObject);
     }
 }

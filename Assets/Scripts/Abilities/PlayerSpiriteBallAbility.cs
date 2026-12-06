@@ -93,6 +93,8 @@ public class PlayerSpiritBallAbility : PlayerAbility
 
         throwPending = false;
 
+        AudioManager.Play(SFX.SpiritBallThrow);
+
         float damage = playerStats.AttackDamage * spiritBallData.DamageMultiplier;
         float knockbackDistance = spiritBallData.GetKnockbackDistance(Level);
         float explosionDelay = spiritBallData.GetExplosionDelay(Level);

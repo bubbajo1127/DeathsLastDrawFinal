@@ -54,6 +54,8 @@ public class MeleeEnemyCombat : EnemyCombat
         if (currentTarget == null)
             return;
 
+        AudioManager.Play(SFX.MeleeSwing);
+
         Collider[] hits = Physics.OverlapSphere(
             hitPoint.position,
             hitRadius,
@@ -70,6 +72,8 @@ public class MeleeEnemyCombat : EnemyCombat
                 player.TakeDamage(
                     enemyStats.AttackDamage
                 );
+
+                AudioManager.Play(SFX.SwingImpact);
 
                 return;
             }

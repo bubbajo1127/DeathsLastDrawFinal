@@ -51,6 +51,8 @@ public class GoldManager : MonoBehaviour
 
         NotifyGoldChanged();
 
+        AudioManager.Play(SFX.CoinCollect);
+
         Debug.Log($"Earned {amount} gold. Total: {TotalGold}. Run: {RunGoldEarned}");
     }
 
@@ -112,6 +114,19 @@ public class GoldManager : MonoBehaviour
         NotifyGoldChanged();
 
         Debug.Log($"Purchased {brand.BrandName} for {brand.GoldCost} gold. Remaining: {TotalGold}");
+
+        return true;
+    }
+
+    public bool TryResetProgression()
+    {
+        if (!SaveSystem.TryResetSave())
+            return false;
+
+        TotalGold = 0;
+        RunGoldEarned = 0;
+
+        NotifyGoldChanged();
 
         return true;
     }

@@ -84,6 +84,8 @@ public class PlayerChargedShotAbility : PlayerAbility
 
         shotPending = false;
 
+        AudioManager.Play(SFX.ChargedShot);
+
         float damage = playerStats.AttackDamage * chargedShotData.GetDamageMultiplier(Level);
         bool canPierce = chargedShotData.CanPierce(Level);
 

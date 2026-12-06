@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: afc14ac856a7c6e4b9a215ddeaae22b7, type: 3}
   m_Name: GoldRewardData
   m_EditorClassIdentifier: Assembly-CSharp::GoldRewardData
-  startingRoomGold: 50
-  normalRoomGold: 100
-  bossRoomGold: 250
-  roomHitlessBonus: 50
-  bossHitlessBonus: 250
+  startingRoomGold: 5
+  normalRoomGold: 10
+  bossRoomGold: 50
+  roomHitlessBonus: 10
+  bossHitlessBonus: 50

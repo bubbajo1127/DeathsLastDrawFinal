@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 6329158534510489575}
   - component: {fileID: 8571512495967207708}
   - component: {fileID: 9177294859288677142}
+  - component: {fileID: 3212655463833505620}
   m_Layer: 5
   m_Name: Purchase Button
   m_TagString: Untagged
@@ -121,6 +122,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &3212655463833505620
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1700800437431875308}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56477b4cb87eaba4e8b9c4203422055f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIButtonSFX
 --- !u!1 &1941737676730947878
 GameObject:
   m_ObjectHideFlags: 0

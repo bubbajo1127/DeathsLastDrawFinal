@@ -30,6 +30,8 @@ public class BossChargeAttack : BossAttack
 
         boss.Animation.PlayAttack(Data);
 
+        AudioManager.Play(SFX.EnemyCharge);
+
         ChargeTelegraphVFX telegraph = null;
 
         if (chargeTelegraphPrefab != null && chargeOrigin != null)
@@ -117,6 +119,8 @@ public class BossChargeAttack : BossAttack
             return;
 
         Collider[] hits = Physics.OverlapSphere(hitPoint.position, hitRadius, playerLayer);
+
+        AudioManager.Play(SFX.SwingImpact);
 
         foreach (Collider hit in hits)
         {

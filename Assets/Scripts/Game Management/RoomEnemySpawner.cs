@@ -95,7 +95,7 @@ public class RoomEnemySpawner : MonoBehaviour
             new List<(EnemyManager, Vector3, Quaternion)>();
 
         // SELECT SPAWN POINTS AND PLAY VFX
-
+        AudioManager.Play(SFX.EnemySpawn);
         foreach (EnemySpawnEntry entry in wave.Enemies)
         {
             for (int i = 0; i < entry.Count; i++)
@@ -200,6 +200,7 @@ public class RoomEnemySpawner : MonoBehaviour
             return;
 
         SetDoorsUnlocked(true);
+        AudioManager.Play(SFX.DoorUnlock);
     }
 
     private bool ValidateConfiguration(RunRoomType roomType)

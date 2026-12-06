@@ -49,6 +49,8 @@ public class PlayerDashAbility : PlayerAbility
         playerAnimation.PlayDash();
         playerMovement.Dash(direction, dashData.DashDistance, dashData.DashDuration);
 
+        AudioManager.Play(SFX.Dash);
+
         StartCooldown(dashData.Cooldown);
 
         ApplyDashUpgrade();

@@ -122,6 +122,8 @@ public class SpiritBallProjectile : MonoBehaviour
 
         initialized = false;
 
+        AudioManager.Play(SFX.SpiritBallExplosion);
+
         if (explosionVFXPrefab != null)
         {
             GameObject vfx = Instantiate(

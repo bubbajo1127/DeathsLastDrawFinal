@@ -142,6 +142,8 @@ public class PlayerAttack : MonoBehaviour
         PlayerProjectile projectile = Instantiate(projectilePrefab, projectileSpawnPoint.position, rotation);
 
         projectile.Initialize(target, damage);
+
+        AudioManager.Play(SFX.ArrowShot);
     }
 
     private EnemyManager FindSecondaryTarget(EnemyManager primaryTarget, float radius)

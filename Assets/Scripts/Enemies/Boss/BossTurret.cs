@@ -104,6 +104,8 @@ public class BossTurret : MonoBehaviour
 
         deathReported = true;
 
+        AudioManager.Play(SFX.SpiritBallExplosion, 0.6f);
+
         Debug.Log($"{name} BossTurret detected death.");
 
         if (attackRoutine != null)

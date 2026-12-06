@@ -187,6 +187,8 @@ public class EnemyManager : MonoBehaviour
 
         isDead = true;
 
+        AudioManager.Play(SFX.EnemyDeath);
+
         Debug.Log($"{name} EnemyManager died.");
 
         OnDied?.Invoke(this);

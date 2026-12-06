@@ -244,7 +244,6 @@ GameObject:
   - component: {fileID: 8692023051094253246}
   - component: {fileID: 6077064925483123818}
   - component: {fileID: 569285819059102166}
-  - component: {fileID: 3031379317353151346}
   m_Layer: 8
   m_Name: Melee Enemy
   m_TagString: Untagged
@@ -344,7 +343,6 @@ MonoBehaviour:
   enemyStats: {fileID: 3948769078054065115}
   enemyMovement: {fileID: 5452738674186364650}
   enemyCombat: {fileID: 9201139026019724375}
-  deathEffects: {fileID: 3031379317353151346}
   playerTarget: {fileID: 0}
   useStandardAI: 1
   aimPoint: {fileID: 6610216760525100853}
@@ -361,7 +359,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyStats
   maxHealth: 100
-  attackDamage: 10
+  attackDamage: 20
   movementSpeed: 5
   attackRange: 1.5
   attackSpeed: 1
@@ -483,24 +481,6 @@ CapsuleCollider:
   m_Height: 1.59
   m_Direction: 1
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &3031379317353151346
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8865636356687327242}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 13fae50279f996a419ce9b741d5a2c29, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyDeathEffects
-  animator: {fileID: 8692023051094253246}
-  dissolveControllers:
-  - {fileID: 0}
-  deathStateName: Base Layer.Death
-  deathAnimationDuration: 0.8
-  dissolveDuration: 0.7
 --- !u!1001 &4451131458277295288
 PrefabInstance:
   m_ObjectHideFlags: 0

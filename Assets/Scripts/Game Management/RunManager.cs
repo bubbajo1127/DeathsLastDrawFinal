@@ -283,6 +283,7 @@ public class RunManager : MonoBehaviour
             }
 
             activeBossSetup = Instantiate(bossSetupPrefab, bossSpawnPoint.position, bossSpawnPoint.rotation, bossSpawnPoint);
+            AudioManager.Instance?.PlayMusic(MusicTrack.Boss);
         }
 
         Debug.Log($"Entered Room {CurrentRoomNumber}: {CurrentRoomType}");
@@ -467,6 +468,8 @@ public class RunManager : MonoBehaviour
         if (!success)
             return;
 
+        AudioManager.Play(SFX.Upgrade);
+
         Debug.Log($"Ability reward selected: {abilityType}, Level {ability.Level}");
 
         CompleteRoomReward(spawner);
@@ -526,6 +529,8 @@ public class RunManager : MonoBehaviour
         selectedPowerUpgrades.Add(upgrade);
 
         playerStats.ApplyPowerUpgrades(selectedPowerUpgrades);
+
+        AudioManager.Play(SFX.Upgrade);
 
         Debug.Log($"Power upgrade selected: {upgrade.UpgradeName}");
 
@@ -589,6 +594,11 @@ public class RunManager : MonoBehaviour
 
         SetState(RunState.Victory);
 
+        AudioManager.Instance?.StopMusic();
+        AudioManager.Instance?.SetDungeonAmbience(false);
+
+        AudioManager.Play(SFX.Upgrade);
+
         AwardCurrentRoomGold();
 
         playerStats.HealAfterRoomClear();
@@ -611,6 +621,11 @@ public class RunManager : MonoBehaviour
             return;
 
         SetState(RunState.Defeat);
+
+        AudioManager.Instance?.StopMusic();
+        AudioManager.Instance?.SetDungeonAmbience(false);
+
+        AudioManager.Play(SFX.Lose);
 
         if (rewardSelectionUI.IsOpen)
             rewardSelectionUI.Close();
